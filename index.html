@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planejamento IFSC Criciúma — Miriad Engenharia</title>
+<style>
+  :root {
+    --orange: #EA580C;
+    --orange2: #C2410C;
+    --orange-light: #FFF7ED;
+    --orange-mid: #FDBA74;
+    --dark: #0F172A;
+    --dark2: #1E293B;
+    --dark3: #334155;
+    --gray1: #F8FAFC;
+    --gray2: #F1F5F9;
+    --gray3: #E2E8F0;
+    --gray4: #94A3B8;
+    --gray5: #64748B;
+    --green: #16A34A;
+    --green-bg: #F0FDF4;
+    --green-border: #BBF7D0;
+    --blue: #2563EB;
+    --blue-bg: #EFF6FF;
+    --jun-color: #EA580C;
+    --jul-color: #7C3AED;
+    --jul-light: #F5F3FF;
+    --done-color: #16A34A;
+    --white: #FFFFFF;
+    --text: #0F172A;
+    --text2: #475569;
+    --radius: 10px;
+    --font: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--dark); color: var(--text); }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 216px;
+    background: #070D1A; border-right: 1px solid #1E293B;
+    z-index: 200; display: flex; flex-direction: column;
+    overflow-y: auto;
+  }
+  .sb-logo { padding: 18px 16px 14px; border-bottom: 1px solid #1E293B; }
+  .sb-logo .brand { 
+    color: var(--orange); font-size: 13px; font-weight: 800; 
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .sb-logo .proj { color: #475569; font-size: 10px; margin-top: 3px; line-height: 1.4; }
+  .sb-logo .proj strong { color: #94A3B8; }
+  
+  .sb-sec { padding: 14px 14px 4px; color: #334155; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
+  .nav a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 14px; color: #64748B; text-decoration: none;
+    font-size: 12px; font-weight: 500; transition: all .15s; border-left: 2px solid transparent;
+  }
+  .nav a:hover { color: #CBD5E1; background: rgba(255,255,255,.03); }
+  .nav a.active { color: #fff; background: rgba(234,88,12,.1); border-left-color: var(--orange); }
+  .nav a .ico { width: 16px; height: 16px; flex-shrink: 0; opacity: .6; }
+  .nav a.active .ico { opacity: 1; }
+
+  .sb-badge {
+    margin: auto 14px 14px; padding: 10px 12px; background: rgba(234,88,12,.1);
+    border: 1px solid rgba(234,88,12,.2); border-radius: 8px;
+  }
+  .sb-badge .label { font-size: 9px; color: var(--orange-mid); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .sb-badge .val { font-size: 13px; font-weight: 800; color: #fff; margin-top: 2px; font-family: var(--mono); }
+  .sb-badge .sub { font-size: 9px; color: #64748B; margin-top: 1px; }
+
+  /* ─── MAIN ─── */
+  .main { margin-left: 216px; background: var(--gray2); min-height: 100vh; }
+
+  /* ─── TOPBAR ─── */
+  .topbar {
+    background: #070D1A; border-bottom: 1px solid #1E293B;
+    padding: 0 28px; height: 52px; position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .topbar-left .ttl { color: #fff; font-size: 14px; font-weight: 700; }
+  .topbar-left .sub { color: #475569; font-size: 10px; margin-top: 1px; }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .tp-chip {
+    padding: 4px 12px; border-radius: 20px; font-size: 10px; font-weight: 700;
+  }
+  .tp-chip.orange { background: rgba(234,88,12,.15); color: var(--orange-mid); border: 1px solid rgba(234,88,12,.25); }
+  .tp-chip.green  { background: rgba(22,163,74,.15); color: #4ADE80; border: 1px solid rgba(22,163,74,.25); }
+
+  /* ─── PAGE ─── */
+  .pg { padding: 22px 26px; }
+
+  .sec-hd {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+  }
+  .sec-hd h2 { font-size: 14px; font-weight: 800; color: var(--dark); letter-spacing: -.2px; }
+  .sec-hd .ln { flex: 1; height: 1px; background: var(--gray3); }
+
+  /* ─── KPI GRID ─── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
+  .kpi {
+    background: #fff; border-radius: var(--radius); padding: 14px 16px;
+    border: 1px solid var(--gray3); position: relative; overflow: hidden;
+  }
+  .kpi::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; }
+  .kpi.c-orange::before { background: linear-gradient(90deg, var(--orange), var(--orange2)); }
+  .kpi.c-green::before  { background: var(--green); }
+  .kpi.c-blue::before   { background: var(--blue); }
+  .kpi.c-purple::before { background: var(--jul-color); }
+  .kpi-lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: var(--text2); font-weight: 700; }
+  .kpi-val { font-size: 20px; font-weight: 900; color: var(--dark); margin: 5px 0 2px; line-height: 1; font-family: var(--mono); }
+  .kpi-sub { font-size: 10px; color: var(--text2); }
+  .kpi-tag { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; }
+  .kpi-tag.done   { background: var(--green-bg); color: var(--green); }
+  .kpi-tag.plan-o { background: var(--orange-light); color: var(--orange); }
+  .kpi-tag.plan-p { background: var(--jul-light); color: var(--jul-color); }
+
+  /* ─── SUMMARY BAR ─── */
+  .sum-card { background: #fff; border-radius: var(--radius); border: 1px solid var(--gray3); overflow: hidden; margin-bottom: 20px; }
+  .sum-card-hd { background: var(--dark2); color: #fff; padding: 11px 16px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .sum-card-hd span { color: #94A3B8; font-size: 10px; font-weight: 400; }
+  .sum-body { padding: 18px 16px; }
+
+  .prog-bar-wrap {
+    display: flex; height: 44px; border-radius: 8px; overflow: hidden; gap: 2px;
+    background: var(--gray3);
+  }
+  .pb-seg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: #fff; overflow: hidden; min-width: 0;
+    position: relative; transition: all .3s;
+  }
+  .pb-seg:hover { filter: brightness(1.1); }
+  .pb-seg.s-abr { background: #16A34A; }
+  .pb-seg.s-mai { background: #22C55E; }
+  .pb-seg.s-jun { background: var(--orange); }
+  .pb-seg.s-jul { background: var(--jul-color); }
+  .pb-seg.s-rest { background: var(--gray3); flex: 1; }
+  .pb-labels { display: flex; justify-content: space-between; margin-top: 8px; }
+  .pb-label { font-size: 9px; color: var(--text2); font-weight: 600; text-align: center; }
+
+  .legend-row { display: flex; gap: 20px; margin-top: 14px; flex-wrap: wrap; }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .leg-txt { font-size: 10px; color: var(--text2); }
+  .leg-txt strong { color: var(--text); font-weight: 700; }
+
+  /* ─── MEDIÇÕES TABLE ─── */
+  .card { background: #fff; border-radius: var(--radius); border: 1px solid var(--gray3); overflow: hidden; margin-bottom: 20px; }
+  .card-hd { background: var(--dark2); color: #fff; padding: 11px 16px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .card-hd small { color: #94A3B8; font-size: 10px; font-weight: 400; }
+
+  .tbl { width: 100%; border-collapse: collapse; }
+  .tbl th {
+    background: #F8FAFC; padding: 9px 12px; text-align: left;
+    color: var(--text2); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px;
+    border-bottom: 2px solid var(--gray3);
+  }
+  .tbl td { padding: 10px 12px; border-bottom: 1px solid var(--gray3); font-size: 12px; vertical-align: middle; }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl .tr { text-align: right; }
+  .tbl .tc { text-align: center; }
+  .tbl .bold { font-weight: 700; }
+  .tbl .mono { font-family: var(--mono); }
+
+  .tag { padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+  .tag-done  { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .tag-jun   { background: var(--orange-light); color: var(--orange); border: 1px solid #FED7AA; }
+  .tag-jul   { background: var(--jul-light); color: var(--jul-color); border: 1px solid #DDD6FE; }
+  .tag-nf    { background: var(--blue-bg); color: var(--blue); border: 1px solid #BFDBFE; }
+
+  .pbar { height: 8px; border-radius: 4px; background: var(--gray3); overflow: hidden; min-width: 80px; }
+  .pbar-fill { height: 100%; border-radius: 4px; }
+  .pbar-fill.done   { background: var(--green); }
+  .pbar-fill.jun    { background: var(--orange); }
+  .pbar-fill.jul    { background: var(--jul-color); }
+
+  /* ─── PLAN CARDS ─── */
+  .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+  .plan-card { background: #fff; border-radius: var(--radius); border: 1px solid var(--gray3); overflow: hidden; }
+  .plan-card.full { grid-column: 1/-1; }
+  .plan-card-hd { padding: 12px 16px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .plan-card-hd.done-hd { background: var(--green); }
+  .plan-card-hd.jun-hd  { background: var(--orange); }
+  .plan-card-hd.jul-hd  { background: var(--jul-color); }
+  .plan-card-hd h3 { color: #fff; font-size: 13px; font-weight: 800; }
+  .plan-card-hd .hd-sub { color: rgba(255,255,255,.75); font-size: 10px; margin-top: 2px; }
+  .plan-card-hd .hd-val { color: #fff; font-size: 16px; font-weight: 900; font-family: var(--mono); text-align: right; }
+  .plan-card-hd .hd-pct { color: rgba(255,255,255,.8); font-size: 10px; text-align: right; margin-top: 2px; }
+  .plan-card-body { padding: 12px 16px; }
+  .plan-row { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--gray2); gap: 8px; }
+  .plan-row:last-child { border-bottom: none; }
+  .plan-row-name { font-size: 11px; color: var(--text); flex: 1; font-weight: 500; }
+  .plan-row-val { font-size: 11px; font-family: var(--mono); font-weight: 700; color: var(--dark2); white-space: nowrap; }
+  .plan-row-pct { font-size: 10px; color: var(--text2); min-width: 38px; text-align: right; }
+  .plan-row-bar { width: 50px; height: 5px; background: var(--gray3); border-radius: 3px; overflow: hidden; flex-shrink: 0; }
+  .plan-row-bar-fill { height: 100%; border-radius: 3px; }
+  .plan-total { 
+    margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--gray3);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .plan-total-lbl { font-size: 12px; font-weight: 800; }
+  .plan-total-val { font-size: 14px; font-weight: 900; font-family: var(--mono); }
+
+  /* ─── ANALYTIC TABLE ─── */
+  .anal-wrap { background: #fff; border-radius: var(--radius); border: 1px solid var(--gray3); overflow: hidden; }
+  .anal-table-wrap { overflow-x: auto; max-height: 70vh; }
+  .atbl { width: 100%; border-collapse: collapse; font-size: 11px; }
+  
+  .atbl thead { position: sticky; top: 0; z-index: 10; }
+  .atbl .th-group th { padding: 6px 8px; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; text-align: center; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .atbl .th-group .th-base  { background: #0F172A; color: #94A3B8; }
+  .atbl .th-group .th-done  { background: #14532D; color: #86EFAC; }
+  .atbl .th-group .th-jun   { background: #7C2D12; color: #FED7AA; }
+  .atbl .th-group .th-jul   { background: #4C1D95; color: #DDD6FE; }
+  
+  .atbl .th-sub th { padding: 7px 8px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; text-align: right; border-bottom: 2px solid #1E293B; }
+  .atbl .th-sub .ts-base { background: #1E293B; color: #64748B; text-align: left; }
+  .atbl .th-sub .ts-done { background: #166534; color: #86EFAC; }
+  .atbl .th-sub .ts-jun  { background: #9A3412; color: #FDBA74; }
+  .atbl .th-sub .ts-jul  { background: #5B21B6; color: #C4B5FD; }
+
+  .atbl td { padding: 6px 8px; border-bottom: 1px solid var(--gray3); vertical-align: middle; }
+  .atbl .text-right { text-align: right; }
+  .atbl .text-center { text-align: center; }
+  .atbl .bold { font-weight: 700; }
+  .atbl .mono { font-family: var(--mono); font-size: 10px; }
+  .atbl .small { font-size: 10px; }
+
+  .col-item  { width: 55px; color: var(--text2); font-size: 10px; }
+  .col-cod   { width: 65px; color: var(--text2); font-size: 10px; }
+  .col-desc  { min-width: 180px; max-width: 260px; font-size: 11px; }
+  .col-un    { width: 36px; }
+  .col-qtd   { width: 55px; }
+  .col-value { width: 100px; font-family: var(--mono); }
+
+  .row-chapter { background: #0F172A; }
+  .row-chapter td { color: #fff; font-weight: 700; font-size: 12px; padding: 9px 10px; }
+  .row-chapter .ch-num { background: var(--orange); color: #fff; border-radius: 4px; padding: 2px 8px; margin-right: 8px; font-size: 11px; }
+  
+  .row-section td { background: #1E293B; color: #CBD5E1; font-weight: 700; font-size: 10px; border-bottom: 2px solid #334155; }
+  
+  .row-item:hover td { background: #FFFBF5; }
+  .row-item td { color: #374151; }
+
+  /* Column color coding */
+  .c-done       { color: var(--green); font-weight: 600; font-family: var(--mono); }
+  .c-done-pct   { color: #16803C; font-size: 10px; font-family: var(--mono); }
+  .c-jun        { color: var(--orange); font-weight: 600; font-family: var(--mono); }
+  .c-jun-pct    { color: var(--orange2); font-size: 10px; font-family: var(--mono); }
+  .c-jul        { color: var(--jul-color); font-weight: 600; font-family: var(--mono); }
+  .c-jul-pct    { color: #6D28D9; font-size: 10px; font-family: var(--mono); }
+  
+  /* section rows colored cells */
+  .row-section .c-done     { color: #86EFAC; background: #14532D; }
+  .row-section .c-done-pct { color: #86EFAC; background: #14532D; }
+  .row-section .c-jun      { color: #FED7AA; background: #7C2D12; }
+  .row-section .c-jun-pct  { color: #FED7AA; background: #7C2D12; }
+  .row-section .c-jul      { color: #DDD6FE; background: #4C1D95; }
+  .row-section .c-jul-pct  { color: #DDD6FE; background: #4C1D95; }
+  
+  .row-total td { background: #0F172A; color: #fff; font-weight: 800; font-size: 12px; padding: 12px 10px; }
+  .row-total .c-done { color: #4ADE80; background: transparent; font-family: var(--mono); }
+  .row-total .c-jun  { color: #FB923C; background: transparent; font-family: var(--mono); }
+  .row-total .c-jul  { color: #C084FC; background: transparent; font-family: var(--mono); }
+
+  .note { background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 11px; color: #92400E; }
+  .note strong { font-weight: 700; }
+  .note-blue { background: var(--blue-bg); border-color: #BFDBFE; color: #1E3A5F; }
+  .note-purple { background: var(--jul-light); border-color: #DDD6FE; color: #4C1D95; }
+
+  .footer { text-align: center; padding: 20px; color: #334155; font-size: 10px; background: #0F172A; margin-top: 8px; }
+
+  @media print { .sidebar { display: none; } .main { margin-left: 0; } }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <div class="brand">MIRIAD</div>
+    <div class="proj"><strong>IFSC Criciúma/SC</strong><br>Cobertura Completa A e B<br>SC-443, 845 · Criciúma/SC</div>
+  </div>
+  <div class="sb-sec">Navegação</div>
+  <div class="nav">
+    <a href="#overview">
+      <svg class="ico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      Visão Geral
+    </a>
+    <a href="#medicoes">
+      <svg class="ico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      Medições
+    </a>
+    <a href="#plano">
+      <svg class="ico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+      Plano por Disciplina
+    </a>
+    <a href="#planilha">
+      <svg class="ico" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18M3 6h18M3 18h18"/></svg>
+      Planilha Analítica
+    </a>
+  </div>
+  <div class="sb-badge">
+    <div class="label">Contrato Reajustado</div>
+    <div class="val">R$ 1.254.240</div>
+    <div class="sub">+6,3642384% s/ R$ 1.179.193</div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="ttl">Planejamento de Obra — IFSC Criciúma</div>
+      <div class="sub">Instituto Federal de Santa Catarina · Cobertura A e B · Atualizado 26/05/2026</div>
+    </div>
+    <div class="topbar-right">
+      <span class="tp-chip green">✓ Med. 01 Realizada</span>
+      <span class="tp-chip orange">⏳ Jun/Jul em Planejamento</span>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section class="pg" id="overview">
+    <div class="sec-hd"><h2>Indicadores do Contrato</h2><div class="ln"></div></div>
+
+    <div class="note" style="background:#F0FDF4;border-color:#BBF7D0;color:#14532D;margin-bottom:16px;">
+      <strong>✅ Ordem de execução atualizada:</strong> A <strong>Cobertura B é prioritária em Junho/2026</strong> (fundações + estrutura metálica + instalações + restante das fundações). A <strong>Cobertura A</strong> e o <strong>Telhamento B</strong> concentram-se em <strong>Julho/2026</strong>.
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi c-orange">
+        <div class="kpi-lbl">Contrato Total Reajustado</div>
+        <div class="kpi-val">R$&nbsp;1.254.240</div>
+        <div class="kpi-sub">Original R$ 1.179.193,33 · Índice +6,3642384%</div>
+      </div>
+      <div class="kpi c-green">
+        <div class="kpi-lbl">Medido Abr+Mai/2026</div>
+        <div class="kpi-val">R$&nbsp;109.778</div>
+        <div class="kpi-sub">NF Mai: R$ 25.507,31 · NF Jun: R$ 84.270,54</div>
+        <span class="kpi-tag done">✓ Realizado · 8,75%</span>
+      </div>
+      <div class="kpi c-blue" style="--blue:#EA580C">
+        <div class="kpi-lbl">Meta Junho/2026</div>
+        <div class="kpi-val" style="font-size:18px;">R$&nbsp;499.873</div>
+        <div class="kpi-sub">Cobertura B completa (estrutura + inst.)</div>
+        <span class="kpi-tag plan-o">⏳ Planejado · 39,85%</span>
+      </div>
+      <div class="kpi c-purple">
+        <div class="kpi-lbl">Meta Julho/2026</div>
+        <div class="kpi-val" style="font-size:18px;">R$&nbsp;643.061</div>
+        <div class="kpi-sub">Telhamento B + Cobertura A + Complementares</div>
+        <span class="kpi-tag plan-p">⏳ Planejado · 51,27%</span>
+      </div>
+    </div>
+
+    <!-- BARRA ACUMULADA -->
+    <div class="sum-card">
+      <div class="sum-card-hd">
+        Avanço Financeiro Acumulado — 4 Períodos
+        <span>Meta: 99,88% ao final de Julho/2026</span>
+      </div>
+      <div class="sum-body">
+        <div class="prog-bar-wrap">
+          <div class="pb-seg s-abr" style="width:2.03%;" title="Abril: R$ 25.507,31">
+            <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;">ABR</span>
+          </div>
+          <div class="pb-seg s-mai" style="width:6.72%;" title="Maio: R$ 84.270,54">MAI 6,7%</div>
+          <div class="pb-seg s-jun" style="width:39.85%;" title="Junho: R$ 499.872,82">JUNHO — 39,85%</div>
+          <div class="pb-seg s-jul" style="width:51.15%;" title="Julho: R$ 643.061,26">JULHO — 51,27%</div>
+        </div>
+        <div class="pb-labels">
+          <span class="pb-label">0%</span>
+          <span class="pb-label">Abr: 2,03%</span>
+          <span class="pb-label">Mai: 8,75%</span>
+          <span class="pb-label">Jun: 48,61%</span>
+          <span class="pb-label">Jul: 99,88%</span>
+        </div>
+        <div class="legend-row">
+          <div class="leg-item"><div class="leg-dot" style="background:#16A34A;"></div><div class="leg-txt">Abril/2026 <strong>R$ 25.507,31</strong></div></div>
+          <div class="leg-item"><div class="leg-dot" style="background:#22C55E;"></div><div class="leg-txt">Maio/2026 <strong>R$ 84.270,54</strong></div></div>
+          <div class="leg-item"><div class="leg-dot" style="background:var(--orange);"></div><div class="leg-txt">Junho/2026 <strong>R$ 499.872,82</strong> — Cobertura B</div></div>
+          <div class="leg-item"><div class="leg-dot" style="background:var(--jul-color);"></div><div class="leg-txt">Julho/2026 <strong>R$ 643.061,26</strong> — Telhamento B + Cobertura A</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIÇÕES -->
+  <section class="pg" id="medicoes">
+    <div class="sec-hd"><h2>Cronograma de Medições e Faturamento</h2><div class="ln"></div></div>
+    <div class="card">
+      <div class="card-hd">Eventograma Financeiro — IFSC Criciúma 2026 <small>Reajuste 6,3642384% aplicado</small></div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Período</th><th>Status</th>
+            <th class="tr">Valor (R$)</th><th class="tr">% Contrato</th>
+            <th class="tr">Acumulado (R$)</th><th class="tr">% Acum.</th>
+            <th>Disciplinas Principais</th><th>Emissão NF</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bold">Abril/2026</td>
+            <td><span class="tag tag-done">✓ Realizada</span></td>
+            <td class="tr bold mono">R$ 25.507,31</td>
+            <td class="tr mono">2,03%</td>
+            <td class="tr mono">R$ 25.507,31</td>
+            <td class="tr mono">2,03%</td>
+            <td style="font-size:10px;color:var(--text2);">Serviços preliminares · Canteiro · Início Cob. B fundações</td>
+            <td><span class="tag tag-nf">Maio/2026</span></td>
+          </tr>
+          <tr>
+            <td class="bold">Maio/2026</td>
+            <td><span class="tag tag-done">✓ Realizada</span></td>
+            <td class="tr bold mono">R$ 84.270,54</td>
+            <td class="tr mono">6,72%</td>
+            <td class="tr bold mono">R$ 109.777,85</td>
+            <td class="tr bold mono">8,75%</td>
+            <td style="font-size:10px;color:var(--text2);">Canteiro completo · Cob. B fundações (parcial) · SPDA/Hidro B (parcial)</td>
+            <td><span class="tag tag-nf">Junho/2026</span></td>
+          </tr>
+          <tr style="background:#FFF7ED;">
+            <td class="bold" style="color:var(--orange);">Junho/2026</td>
+            <td><span class="tag tag-jun">⏳ Planejada</span></td>
+            <td class="tr bold mono" style="color:var(--orange);">R$ 499.872,82</td>
+            <td class="tr mono">39,85%</td>
+            <td class="tr bold mono">R$ 609.650,67</td>
+            <td class="tr bold mono">48,61%</td>
+            <td style="font-size:10px;color:var(--text2);">
+              <strong style="color:var(--orange);">COBERTURA B PRIORITÁRIA:</strong>
+              Blocos B (saldo) · Vigas B (saldo) · Estrut. Metálica B · Elétrica B · Hidro B · SPDA B
+            </td>
+            <td><span class="tag tag-jun">Jun/2026 *</span></td>
+          </tr>
+          <tr style="background:var(--jul-light);">
+            <td class="bold" style="color:var(--jul-color);">Julho/2026</td>
+            <td><span class="tag tag-jul">⏳ Planejada</span></td>
+            <td class="tr bold mono" style="color:var(--jul-color);">R$ 643.061,26</td>
+            <td class="tr mono">51,27%</td>
+            <td class="tr bold mono">R$ 1.252.711,93</td>
+            <td class="tr bold mono">99,88%</td>
+            <td style="font-size:10px;color:var(--text2);">
+              <strong style="color:var(--jul-color);">TELHAMENTO B + COBERTURA A:</strong>
+              Telh. B · Blocos A · Vigas A · Metálicas A · Elétrica A · Hidro A · SPDA A · PPCI A · Complementares
+            </td>
+            <td><span class="tag tag-jul">Jun/2026 *</span></td>
+          </tr>
+          <tr style="background:#F8FAFC;border-top:2px solid var(--gray3);">
+            <td colspan="2" class="bold">TOTAL (REAJUSTADO)</td>
+            <td class="tr bold mono" style="font-size:13px;">R$ 1.252.711,93</td>
+            <td class="tr bold mono">99,88%</td>
+            <td class="tr bold mono" style="font-size:13px;">R$ 1.252.711,93</td>
+            <td class="tr bold mono">99,88%</td>
+            <td colspan="2" style="font-size:10px;color:var(--text2);">* NF após execução física e aprovação pelo fiscal IFSC. Δ R$ 1.528,07 = arredondamento de reajuste por item.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PLANO POR DISCIPLINA -->
+  <section class="pg" id="plano">
+    <div class="sec-hd"><h2>Plano de Execução por Disciplina e Período</h2><div class="ln"></div></div>
+
+    <div class="plan-grid">
+
+      <!-- REALIZADO -->
+      <div class="plan-card">
+        <div class="plan-card-hd done-hd">
+          <div>
+            <h3>✓ Abril + Maio/2026 — Realizadas</h3>
+            <div class="hd-sub">NF emitidas · Custo direto reajustado · 8,75% do contrato</div>
+          </div>
+          <div>
+            <div class="hd-val">R$&nbsp;110.097,62</div>
+            <div class="hd-pct">8,78% do contrato</div>
+          </div>
+        </div>
+        <div class="plan-card-body">
+          <div class="plan-row"><span class="plan-row-name">1.1 · Demolições e Retiradas</span><span class="plan-row-val">R$ 5.199,67</span><span class="plan-row-pct">100%</span></div>
+          <div class="plan-row"><span class="plan-row-name">1.2 · Locações (parcial 48,9%)</span><span class="plan-row-val">R$ 3.015,31</span><span class="plan-row-pct">48,9%</span></div>
+          <div class="plan-row"><span class="plan-row-name">2.1 · Tapumes e Barracões</span><span class="plan-row-val">R$ 19.355,27</span><span class="plan-row-pct">100%</span></div>
+          <div class="plan-row"><span class="plan-row-name">2.2 · Canteiro (parcial 61,4%)</span><span class="plan-row-val">R$ 7.338,75</span><span class="plan-row-pct">61,4%</span></div>
+          <div class="plan-row"><span class="plan-row-name">2.3 · Administração (parcial 45,3%)</span><span class="plan-row-val">R$ 11.337,66</span><span class="plan-row-pct">45,3%</span></div>
+          <div class="plan-row"><span class="plan-row-name">2.4 · Sinalizações</span><span class="plan-row-val">R$ 379,75</span><span class="plan-row-pct">100%</span></div>
+          <div class="plan-row"><span class="plan-row-name" style="color:var(--green);font-weight:600;">4.1.1.1 · Blocos Cob. B (26,6%)</span><span class="plan-row-val">R$ 33.445,79</span><span class="plan-row-pct">26,6%</span></div>
+          <div class="plan-row"><span class="plan-row-name" style="color:var(--green);font-weight:600;">4.1.1.2 · Vigas Cob. B (23,7%)</span><span class="plan-row-val">R$ 27.180,74</span><span class="plan-row-pct">23,7%</span></div>
+          <div class="plan-row"><span class="plan-row-name">4.3 · Hidros Cob. B (3,7%)</span><span class="plan-row-val">R$ 2.006,22</span><span class="plan-row-pct">3,7%</span></div>
+          <div class="plan-row"><span class="plan-row-name">4.4 · SPDA Cob. B (4,3%)</span><span class="plan-row-val">R$ 838,46</span><span class="plan-row-pct">4,3%</span></div>
+          <div class="plan-total">
+            <span class="plan-total-lbl" style="color:var(--green);">TOTAL REALIZADO</span>
+            <span class="plan-total-val" style="color:var(--green);">R$&nbsp;110.097,62</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUNHO -->
+      <div class="plan-card">
+        <div class="plan-card-hd jun-hd">
+          <div>
+            <h3>⏳ Junho/2026 — COBERTURA B</h3>
+            <div class="hd-sub">NF após execução e aprovação · 39,85% do contrato</div>
+          </div>
+          <div>
+            <div class="hd-val">R$&nbsp;499.872,82</div>
+            <div class="hd-pct">39,85% do contrato</div>
+          </div>
+        </div>
+        <div class="plan-card-body">
+          <div class="note" style="margin-bottom:10px;padding:6px 10px;font-size:10px;">
+            <strong>🏗 Cobertura B é a prioridade.</strong> Concluir fundações + estrutura metálica + todas as instalações da Cob. B antes de iniciar A.
+          </div>
+          <div class="plan-row"><span class="plan-row-name" style="color:var(--orange);font-weight:700;">4.1.1.1 · Blocos B — saldo 73,4%</span><span class="plan-row-val">R$ 92.232,06</span><span class="plan-row-pct">100%</span><div class="plan-row-bar"><div class="plan-row-bar-fill" style="width:100%;background:var(--orange);"></div></div></div>
+          <div class="plan-row"><span class="plan-row-name" style="color:var(--orange);font-weight:700;">4.1.1.2 · Vigas B — saldo 76,3%</span><span class="plan-row-val">R$ 87.577,53</span><span class="plan-row-pct">100%</span><div class="plan-row-bar"><div class="plan-row-bar-fill" style="width:100%;background:var(--orange);"></div></div></div>
+          <div class="plan-row"><span class="plan-row-name" style="color:var(--orange);font-weight:700;">4.1.2 · Estrutura Metálica B</span><span class="plan-row-val">R$ 233.331,96</span><span class="plan-row-pct">100%</span><div class="plan-row-bar"><div class="plan-row-bar-fill" style="width:100%;background:var(--orange);"></div></div></div>
+          <div class="plan-row"><span class="plan-row-name">4.2 · Instalações Elétricas B</span><span class="plan-row-val">R$ 10.542,19</span><span class="plan-row-pct">100%</span></div>
+          <div class="plan-row"><span class="plan-row-name">4.3 · Hidrossanitárias B — saldo</span><span class="plan-row-val">R$ 52.815,33</span><span class="plan-row-pct">100%</span></div>
+          <div class="plan-row"><span class="plan-row-name">4.4 · SPDA B — saldo</span><span class="plan-row-val">R$ 18.644,76</span><span class="plan-row-pct">100%</span></div>
+          <div class="plan-row"><span class="plan-row-name">Canteiro/Locações (complementar)</span><span class="plan-row-val">R$ 4.728,99</span><span class="plan-row-pct">22,1%</span></div>
+          <div class="plan-total">
+            <span class="plan-total-lbl" style="color:var(--orange);">META JUNHO</span>
+            <span class="plan-total-val" style="color:var(--orange);">R$&nbsp;499.872,82</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JULHO (full width) -->
+      <div class="plan-card full">
+        <div class="plan-card-hd jul-hd">
+          <div>
+            <h3>⏳ Julho/2026 — TELHAMENTO B + COBERTURA A + COMPLEMENTARES</h3>
+            <div class="hd-sub">NF após execução e aprovação · 51,27% do contrato · Conclusão da obra</div>
+          </div>
+          <div>
+            <div class="hd-val">R$&nbsp;643.061,26</div>
+            <div class="hd-pct">51,27% do contrato</div>
+          </div>
+        </div>
+        <div class="plan-card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;">
+            <div style="padding-right:16px;border-right:1px solid var(--gray3);">
+              <div style="font-size:9px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Telhamento B</div>
+              <div class="plan-row"><span class="plan-row-name" style="color:var(--jul-color);font-weight:700;">4.5 · Telhamento Cob. B</span><span class="plan-row-val">R$ 143.392,09</span></div>
+              <div style="font-size:9px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px;">Cobertura A — Fundações</div>
+              <div class="plan-row"><span class="plan-row-name">3.1.1.1 · Blocos A</span><span class="plan-row-val">R$ 66.185,89</span></div>
+              <div class="plan-row"><span class="plan-row-name">3.1.1.2 · Vigas A</span><span class="plan-row-val">R$ 50.601,57</span></div>
+            </div>
+            <div style="padding:0 16px;border-right:1px solid var(--gray3);">
+              <div style="font-size:9px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Cobertura A — Estrutura e Telh.</div>
+              <div class="plan-row"><span class="plan-row-name">3.1.2 · Estrut. Metálica A</span><span class="plan-row-val">R$ 208.642,95</span></div>
+              <div class="plan-row"><span class="plan-row-name">3.5 · Telhamento A</span><span class="plan-row-val">R$ 77.370,74</span></div>
+              <div style="font-size:9px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px;">Cobertura A — Instalações</div>
+              <div class="plan-row"><span class="plan-row-name">3.2 · Elétricas A</span><span class="plan-row-val">R$ 11.964,42</span></div>
+              <div class="plan-row"><span class="plan-row-name">3.3 · Hidrossanitárias A</span><span class="plan-row-val">R$ 18.254,33</span></div>
+              <div class="plan-row"><span class="plan-row-name">3.4 · SPDA A</span><span class="plan-row-val">R$ 24.042,03</span></div>
+              <div class="plan-row"><span class="plan-row-name">3.6 · PPCI A</span><span class="plan-row-val">R$ 2.451,09</span></div>
+            </div>
+            <div style="padding-left:16px;">
+              <div style="font-size:9px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Complementares e Canteiro</div>
+              <div class="plan-row"><span class="plan-row-name">5.1 · Serviços Complementares</span><span class="plan-row-val">R$ 24.663,57</span></div>
+              <div class="plan-row"><span class="plan-row-name">Canteiro/Adm. (saldo)</span><span class="plan-row-val">R$ 16.703,28</span></div>
+              <div style="margin-top:16px;padding:12px;background:var(--jul-light);border-radius:8px;border:1px solid #DDD6FE;">
+                <div style="font-size:9px;font-weight:700;color:var(--jul-color);margin-bottom:4px;">RESUMO JULHO</div>
+                <div style="font-size:11px;color:var(--dark);">Telhamento B: <strong>R$ 143.392</strong></div>
+                <div style="font-size:11px;color:var(--dark);">Cobertura A completa: <strong>R$ 459.513</strong></div>
+                <div style="font-size:11px;color:var(--dark);">Complementares + Canteiro: <strong>R$ 41.366</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="plan-total">
+            <span class="plan-total-lbl" style="color:var(--jul-color);">META JULHO — CONCLUSÃO DA OBRA</span>
+            <span class="plan-total-val" style="color:var(--jul-color);">R$&nbsp;643.061,26</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANILHA ANALÍTICA -->
+  <section class="pg" id="planilha">
+    <div class="sec-hd"><h2>Planilha Analítica — Metas por Período (Valores Reajustados)</h2><div class="ln"></div></div>
+
+    <div class="note note-blue" style="margin-bottom:12px;">
+      <strong>Como ler esta planilha:</strong> Cada item mostra o <strong>valor total reajustado</strong> e, ao lado, a <strong>meta de avanço físico-financeiro por mês</strong>.
+      A coluna <strong style="color:var(--green)">■ Abr+Mai (Realizado)</strong> = medição 01 reajustada (já executado).
+      A coluna <strong style="color:var(--orange)">■ Junho</strong> = o que deve ser executado para atingir a medição de Junho.
+      A coluna <strong style="color:var(--jul-color)">■ Julho</strong> = saldo final para conclusão.
+    </div>
+
+    <div class="anal-wrap">
+      <div class="card-hd" style="background:var(--dark2);">
+        Planilha Orçamentária — Custo Direto Reajustado (+6,3642384%)
+        <small>Instituto Federal de Santa Catarina · Criciúma/SC</small>
+      </div>
+      <div class="anal-table-wrap">
+        <table class="atbl">
+          <thead>
+            <tr class="th-group">
+              <th colspan="6" class="th-base" style="text-align:left;">Identificação e Valores Base</th>
+              <th colspan="2" class="th-done">✓ Abr+Mai Realizado</th>
+              <th colspan="2" class="th-jun">⏳ Meta Junho/2026</th>
+              <th colspan="2" class="th-jul">⏳ Meta Julho/2026</th>
+            </tr>
+            <tr class="th-sub">
+              <th class="ts-base">Item</th>
+              <th class="ts-base">Código</th>
+              <th class="ts-base" style="min-width:180px;">Descrição</th>
+              <th class="ts-base">Un.</th>
+              <th class="ts-base text-right">Qtd.</th>
+              <th class="ts-base text-right">Total Reaj. (R$)</th>
+              <th class="ts-done">Valor (R$)</th>
+              <th class="ts-done">%</th>
+              <th class="ts-jun">Valor (R$)</th>
+              <th class="ts-jun">%</th>
+              <th class="ts-jul">Valor (R$)</th>
+              <th class="ts-jul">%</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr class="row-chapter">
+  <td colspan="12"><span class="ch-num">1</span> SERVIÇOS PRELIMINARES</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">1.1</td>
+  <td colspan="4">DEMOLIÇÕES E RETIRADAS</td>
+  <td class="text-right bold">R$&nbsp;5.199,67</td>
+  <td class="text-right c-done">R$&nbsp;5.199,67</td>
+  <td class="text-right c-done">100,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">0,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">ED-48476</td>
+  <td class="col-cod">ED-48476</td>
+  <td class="col-desc">REMOÇÃO MANUAL DE PAVIMENTAÇÃO INTERTRAVADA OU SEXTAVADO EM PRÉ-MOLDADO DE CONCRETO, …</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">300,00</td>
+  <td class="col-value text-right">R$&nbsp;5.199,67</td>
+  <td class="text-right c-done small">R$&nbsp;5.199,67</td>
+  <td class="text-right c-done-pct small">100,00%</td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">1.2</td>
+  <td colspan="4">LOCAÇÕES</td>
+  <td class="text-right bold">R$&nbsp;6.166,12</td>
+  <td class="text-right c-done">R$&nbsp;3.015,31</td>
+  <td class="text-right c-done">48,90%</td>
+  <td class="text-right c-jun">R$&nbsp;695,22</td>
+  <td class="text-right c-jun">11,27%</td>
+  <td class="text-right c-jul">R$&nbsp;2.455,59</td>
+  <td class="text-right c-jul">39,82%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">1.2.1</td>
+  <td class="col-cod">10776</td>
+  <td class="col-desc">LOCACAO DE CONTAINER 2,30 X 6,00 M, ALT. 2,50 M, PARA ESCRITORIO, SEM DIVISORIAS INTE…</td>
+  <td class="col-un text-center">MES</td>
+  <td class="col-qtd text-right">4,00</td>
+  <td class="col-value text-right">R$&nbsp;3.037,93</td>
+  <td class="text-right c-done small">R$&nbsp;1.518,97</td>
+  <td class="text-right c-done-pct small">50,00%</td>
+  <td class="text-right c-jun small">R$&nbsp;335,16</td>
+  <td class="text-right c-jun-pct small">11,03%</td>
+  <td class="text-right c-jul small">R$&nbsp;1.183,81</td>
+  <td class="text-right c-jul-pct small">38,97%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">1.2.2</td>
+  <td class="col-cod">41495</td>
+  <td class="col-desc">MOBILIZAÇÃO E DESMOBILIZAÇÃO DE CONTAINER ATÉ 50 KM</td>
+  <td class="col-un text-center">UD</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;1.066,23</td>
+  <td class="text-right c-done small">R$&nbsp;1.066,23</td>
+  <td class="text-right c-done-pct small">100,00%</td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">1.2.3</td>
+  <td class="col-cod">I02448</td>
+  <td class="col-desc">ALUGUEL DE BETONEIRA 400 L COM MOTOR 220/380V (COM CARREGADOR)</td>
+  <td class="col-un text-center">H</td>
+  <td class="col-qtd text-right">1.280,00</td>
+  <td class="col-value text-right">R$&nbsp;2.061,95</td>
+  <td class="text-right c-done small">R$&nbsp;430,11</td>
+  <td class="text-right c-done-pct small">20,86%</td>
+  <td class="text-right c-jun small">R$&nbsp;360,06</td>
+  <td class="text-right c-jun-pct small">17,46%</td>
+  <td class="text-right c-jul small">R$&nbsp;1.271,78</td>
+  <td class="text-right c-jul-pct small">61,68%</td>
+</tr>
+<tr class="row-chapter">
+  <td colspan="12"><span class="ch-num">2</span> INSTALAÇÕES DO CANTEIRO</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">2.1</td>
+  <td colspan="4">TAPUMES, BARRACÕES E COBERTURAS</td>
+  <td class="text-right bold">R$&nbsp;19.352,89</td>
+  <td class="text-right c-done">R$&nbsp;19.355,27</td>
+  <td class="text-right c-done">100,01%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">0,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.1.1</td>
+  <td class="col-cod">02.01.03.110.01</td>
+  <td class="col-desc">ABRIGO PROVISÓRIO DE MADEIRA EXECUTADO NA OBRA PARA ALOJAMENTO E DEPÓSITO DE MATERIAI…</td>
+  <td class="col-un text-center">M²</td>
+  <td class="col-qtd text-right">18,61</td>
+  <td class="col-value text-right">R$&nbsp;19.352,89</td>
+  <td class="text-right c-done small">R$&nbsp;19.355,27</td>
+  <td class="text-right c-done-pct small">100,01%</td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">2.2</td>
+  <td colspan="4">INSTALAÇÕES DO CANTEIRO DE OBRAS (UTILIZAÇÃO 1 VEZ) PROJETO PADRÃO LABOR - NR. 18</td>
+  <td class="text-right bold">R$&nbsp;11.945,18</td>
+  <td class="text-right c-done">R$&nbsp;7.338,75</td>
+  <td class="text-right c-done">61,44%</td>
+  <td class="text-right c-jun">R$&nbsp;1.016,40</td>
+  <td class="text-right c-jun">8,51%</td>
+  <td class="text-right c-jul">R$&nbsp;3.590,03</td>
+  <td class="text-right c-jul">30,05%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.2.1</td>
+  <td class="col-cod">103689</td>
+  <td class="col-desc">FORNECIMENTO E INSTALAÇÃO DE PLACA DE OBRA COM CHAPA GALVANIZADA E ESTRUTURA DE MADEI…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">5,45</td>
+  <td class="col-value text-right">R$&nbsp;2.732,32</td>
+  <td class="text-right c-done small">R$&nbsp;2.732,32</td>
+  <td class="text-right c-done-pct small">100,00%</td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.2.2</td>
+  <td class="col-cod">02.01.03.210.01</td>
+  <td class="col-desc">LIGAÇÃO PROVISÓRIA DE ÁGUA E INSTALAÇÃO SANITÁRIA PROVISÓRIA - INSTALAÇÃO MÍNIMA</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;1.065,87</td>
+  <td class="text-right c-done small">R$&nbsp;532,94</td>
+  <td class="text-right c-done-pct small">50,00%</td>
+  <td class="text-right c-jun small">R$&nbsp;117,59</td>
+  <td class="text-right c-jun-pct small">11,03%</td>
+  <td class="text-right c-jul small">R$&nbsp;415,34</td>
+  <td class="text-right c-jul-pct small">38,97%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.2.3</td>
+  <td class="col-cod">S09416</td>
+  <td class="col-desc">INSTALAÇÃO PROVISÓRIA DE ENERGIA ELÉTRICA, AEREA, TRIFASICA, EM POSTE GALVANIZADO, EX…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;1.888,40</td>
+  <td class="text-right c-done small">R$&nbsp;944,20</td>
+  <td class="text-right c-done-pct small">50,00%</td>
+  <td class="text-right c-jun small">R$&nbsp;208,34</td>
+  <td class="text-right c-jun-pct small">11,03%</td>
+  <td class="text-right c-jul small">R$&nbsp;735,87</td>
+  <td class="text-right c-jul-pct small">38,97%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.2.4</td>
+  <td class="col-cod">S04176</td>
+  <td class="col-desc">LOCAÇÃO DE CONSTRUÇÃO DE EDIFICAÇÃO ENTRE 200 E 1000 M2, INCLUSIVE EXECUÇÃO DE GABARI…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">863,88</td>
+  <td class="col-value text-right">R$&nbsp;6.258,59</td>
+  <td class="text-right c-done small">R$&nbsp;3.129,29</td>
+  <td class="text-right c-done-pct small">50,00%</td>
+  <td class="text-right c-jun small">R$&nbsp;690,47</td>
+  <td class="text-right c-jun-pct small">11,03%</td>
+  <td class="text-right c-jul small">R$&nbsp;2.438,82</td>
+  <td class="text-right c-jul-pct small">38,97%</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">2.3</td>
+  <td colspan="4">ADMINISTRAÇÃO</td>
+  <td class="text-right bold">R$&nbsp;25.012,69</td>
+  <td class="text-right c-done">R$&nbsp;11.337,66</td>
+  <td class="text-right c-done">45,33%</td>
+  <td class="text-right c-jun">R$&nbsp;3.017,37</td>
+  <td class="text-right c-jun">12,06%</td>
+  <td class="text-right c-jul">R$&nbsp;10.657,66</td>
+  <td class="text-right c-jul">42,61%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.3.1</td>
+  <td class="col-cod">90777</td>
+  <td class="col-desc">ENGENHEIRO CIVIL DE OBRA JUNIOR COM ENCARGOS COMPLEMENTARES</td>
+  <td class="col-un text-center">H</td>
+  <td class="col-qtd text-right">176,00</td>
+  <td class="col-value text-right">R$&nbsp;24.720,67</td>
+  <td class="text-right c-done small">R$&nbsp;11.045,65</td>
+  <td class="text-right c-done-pct small">44,68%</td>
+  <td class="text-right c-jun small">R$&nbsp;3.017,37</td>
+  <td class="text-right c-jun-pct small">12,21%</td>
+  <td class="text-right c-jul small">R$&nbsp;10.657,66</td>
+  <td class="text-right c-jul-pct small">43,11%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.3.2</td>
+  <td class="col-cod">IFSC - 02.3.1.8</td>
+  <td class="col-desc">TAXAS E EMOLUMENTOS, ARTS 2025</td>
+  <td class="col-un text-center">UNID.</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;292,01</td>
+  <td class="text-right c-done small">R$&nbsp;292,01</td>
+  <td class="text-right c-done-pct small">100,00%</td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">2.4</td>
+  <td colspan="4">SINALIZAÇÕES</td>
+  <td class="text-right bold">R$&nbsp;379,75</td>
+  <td class="text-right c-done">R$&nbsp;379,75</td>
+  <td class="text-right c-done">100,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">0,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.4.1</td>
+  <td class="col-cod">10.01.07.100.63</td>
+  <td class="col-desc">PLACA "PERIGO - CHOQUE ELÉTRICO", EM ALUMÍNIO OU PVC, 2 CORES, DIMENSÕES 250 MM X 180…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">3,00</td>
+  <td class="col-value text-right">R$&nbsp;69,39</td>
+  <td class="text-right c-done small">R$&nbsp;69,39</td>
+  <td class="text-right c-done-pct small">100,00%</td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.4.2</td>
+  <td class="col-cod">10.01.07.100.275</td>
+  <td class="col-desc">PLACA "PROIBIDO O ACESSO DE PESSOAS NÃO AUTORIZADAS", EM ALUMÍNIO OU PVC, 2 CORES, DI…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;30,91</td>
+  <td class="text-right c-done small">R$&nbsp;30,91</td>
+  <td class="text-right c-done-pct small">100,00%</td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.4.3</td>
+  <td class="col-cod">S05152</td>
+  <td class="col-desc">SINALIZAÇÃO COM CAVALETE PLÁSTICO DESMONTÁVEL</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">10,00</td>
+  <td class="col-value text-right">R$&nbsp;149,81</td>
+  <td class="text-right c-done small">R$&nbsp;149,81</td>
+  <td class="text-right c-done-pct small">100,00%</td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.4.4</td>
+  <td class="col-cod">2010055</td>
+  <td class="col-desc">PLACA DE SINALIZAÇÃO DE OBRAS MONTADA EM CAVALETE METÁLICO, INCLUSO PINTURA E LETREIR…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">5,00</td>
+  <td class="col-value text-right">R$&nbsp;63,75</td>
+  <td class="text-right c-done small">R$&nbsp;63,75</td>
+  <td class="text-right c-done-pct small">100,00%</td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">2.4.5</td>
+  <td class="col-cod">C030052-1</td>
+  <td class="col-desc">ISOLAMENTO DE OBRA COM FITA DE SINALIZACAO (ZEBRADA) E CONE DE SINALIZACAO A CADA 2M …</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">50,00</td>
+  <td class="col-value text-right">R$&nbsp;65,90</td>
+  <td class="text-right c-done small">R$&nbsp;65,90</td>
+  <td class="text-right c-done-pct small">100,00%</td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-chapter">
+  <td colspan="12"><span class="ch-num">3</span> COBERTURA A</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">3.1</td>
+  <td colspan="4">ESTRUTURAS</td>
+  <td class="text-right bold">R$&nbsp;0,00</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">–</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">3.1.1</td>
+  <td colspan="4">FUNDAÇÕES</td>
+  <td class="text-right bold">R$&nbsp;0,00</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">–</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">3.1.1.1</td>
+  <td colspan="4">BLOCOS</td>
+  <td class="text-right bold">R$&nbsp;66.185,89</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">R$&nbsp;66.185,89</td>
+  <td class="text-right c-jul">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.1.1</td>
+  <td class="col-cod">96522</td>
+  <td class="col-desc">ESCAVAÇÃO MANUAL PARA BLOCO DE COROAMENTO OU SAPATA (SEM ESCAVAÇÃO PARA COLOCAÇÃO DE …</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">25,70</td>
+  <td class="col-value text-right">R$&nbsp;4.545,37</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;4.545,37</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.1.2</td>
+  <td class="col-cod">96555</td>
+  <td class="col-desc">CONCRETAGEM DE BLOCO DE COROAMENTO OU VIGA BALDRAME, FCK 30 MPA, COM USO DE JERICA - …</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">25,70</td>
+  <td class="col-value text-right">R$&nbsp;22.489,56</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;22.489,56</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.1.3</td>
+  <td class="col-cod">96545</td>
+  <td class="col-desc">ARMAÇÃO DE BLOCO UTILIZANDO AÇO CA-50 DE 8 MM - MONTAGEM. AF_01/2024</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">354,00</td>
+  <td class="col-value text-right">R$&nbsp;6.376,53</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;6.376,53</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.1.4</td>
+  <td class="col-cod">96546</td>
+  <td class="col-desc">ARMAÇÃO DE BLOCO UTILIZANDO AÇO CA-50 DE 10 MM - MONTAGEM. AF_01/2024</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">1.105,00</td>
+  <td class="col-value text-right">R$&nbsp;17.191,23</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;17.191,23</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.1.5</td>
+  <td class="col-cod">96531</td>
+  <td class="col-desc">FABRICAÇÃO, MONTAGEM E DESMONTAGEM DE FÔRMA PARA BLOCO DE COROAMENTO, EM MADEIRA SERR…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">130,80</td>
+  <td class="col-value text-right">R$&nbsp;15.583,20</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;15.583,20</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">3.1.1.2</td>
+  <td colspan="4">VIGAS</td>
+  <td class="text-right bold">R$&nbsp;50.601,57</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">R$&nbsp;50.601,57</td>
+  <td class="text-right c-jul">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.2.1</td>
+  <td class="col-cod">96524</td>
+  <td class="col-desc">ESCAVAÇÃO MECANIZADA PARA VIGA BALDRAME OU SAPATA CORRIDA COM MINI- ESCAVADEIRA (SEM …</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">15,32</td>
+  <td class="col-value text-right">R$&nbsp;2.753,35</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;2.753,35</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.2.2</td>
+  <td class="col-cod">96539</td>
+  <td class="col-desc">FABRICAÇÃO, MONTAGEM E DESMONTAGEM DE FÔRMA PARA VIGA BALDRAME, EM CHAPA DE MADEIRA C…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">138,00</td>
+  <td class="col-value text-right">R$&nbsp;21.695,46</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;21.695,46</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.2.3</td>
+  <td class="col-cod">96555</td>
+  <td class="col-desc">CONCRETAGEM DE BLOCO DE COROAMENTO OU VIGA BALDRAME, FCK 30 MPA, COM USO DE JERICA - …</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">15,32</td>
+  <td class="col-value text-right">R$&nbsp;13.406,22</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;13.406,22</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.2.4</td>
+  <td class="col-cod">104916</td>
+  <td class="col-desc">ARMAÇÃO DE SAPATA ISOLADA, VIGA BALDRAME E SAPATA CORRIDA UTILIZANDO AÇO CA-60 DE 5 M…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">136,00</td>
+  <td class="col-value text-right">R$&nbsp;2.605,56</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;2.605,56</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.2.5</td>
+  <td class="col-cod">104917</td>
+  <td class="col-desc">ARMAÇÃO DE SAPATA ISOLADA, VIGA BALDRAME E SAPATA CORRIDA UTILIZANDO AÇO CA-50 DE 6,3…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">57,00</td>
+  <td class="col-value text-right">R$&nbsp;988,43</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;988,43</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.2.6</td>
+  <td class="col-cod">104919</td>
+  <td class="col-desc">ARMAÇÃO DE SAPATA ISOLADA, VIGA BALDRAME E SAPATA CORRIDA UTILIZANDO AÇO CA-50 DE 10 …</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">265,00</td>
+  <td class="col-value text-right">R$&nbsp;3.689,05</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;3.689,05</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.1.2.7</td>
+  <td class="col-cod">104920</td>
+  <td class="col-desc">ARMAÇÃO DE BLOCO, SAPATA ISOLADA, VIGA BALDRAME E SAPATA CORRIDA UTILIZANDO AÇO CA-50…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">466,00</td>
+  <td class="col-value text-right">R$&nbsp;5.463,50</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;5.463,50</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">3.1.2</td>
+  <td colspan="4">METÁLICAS</td>
+  <td class="text-right bold">R$&nbsp;208.642,95</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">R$&nbsp;208.642,95</td>
+  <td class="text-right c-jul">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.2.1</td>
+  <td class="col-cod">100767</td>
+  <td class="col-desc">CONTRAVENTAMENTO COM CANTONEIRAS DE AÇO, ABAS IGUAIS, COM CONEXÕES PARAFUSADAS, INCLU…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">161,67</td>
+  <td class="col-value text-right">R$&nbsp;2.880,09</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;2.880,09</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.2.2</td>
+  <td class="col-cod">100763</td>
+  <td class="col-desc">VIGA METÁLICA EM PERFIL LAMINADO OU SOLDADO EM AÇO ESTRUTURAL, COM CONEXÕES PARAFUSAD…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">3.352,88</td>
+  <td class="col-value text-right">R$&nbsp;56.899,84</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;56.899,84</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.2.3</td>
+  <td class="col-cod">100765</td>
+  <td class="col-desc">PILAR METÁLICO PERFIL LAMINADO/SOLDADO EM AÇO ESTRUTURAL, COM CONEXÕES PARAFUSADAS, I…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">1.147,46</td>
+  <td class="col-value text-right">R$&nbsp;17.179,64</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;17.179,64</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.2.4</td>
+  <td class="col-cod">100775</td>
+  <td class="col-desc">ESTRUTURA TRELIÇADA DE COBERTURA, TIPO FINK, COM LIGAÇÕES SOLDADAS, INCLUSOS PERFIS M…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">2.222,20</td>
+  <td class="col-value text-right">R$&nbsp;30.494,79</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;30.494,79</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.2.5</td>
+  <td class="col-cod">15.01.029</td>
+  <td class="col-desc">SERVIÇO GALVANIZACAO A FOGO - ESTRUTURAS</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">8.295,20</td>
+  <td class="col-value text-right">R$&nbsp;46.805,30</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;46.805,30</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.2.6</td>
+  <td class="col-cod">100729</td>
+  <td class="col-desc">PINTURA COM TINTA EPOXÍDICA DE ACABAMENTO PULVERIZADA SOBRE PERFIL METÁLICO EXECUTADO…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">396,00</td>
+  <td class="col-value text-right">R$&nbsp;8.763,67</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;8.763,67</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.2.7</td>
+  <td class="col-cod">104314</td>
+  <td class="col-desc">TRAMA DE AÇO COMPOSTA POR TERÇAS PARA TELHADOS DE ATÉ 2 ÁGUAS PARA TELHA ONDULADA DE …</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">1.410,99</td>
+  <td class="col-value text-right">R$&nbsp;16.761,58</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;16.761,58</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.2.8</td>
+  <td class="col-cod">94216</td>
+  <td class="col-desc">TELHAMENTO COM TELHA METÁLICA TERMOACÚSTICA E = 30 MM, COM ATÉ 2 ÁGUAS, INCLUSO IÇAME…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">126,00</td>
+  <td class="col-value text-right">R$&nbsp;27.469,78</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;27.469,78</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.1.2.9</td>
+  <td class="col-cod">1323</td>
+  <td class="col-desc">CHAPA DE ACO FINA A QUENTE BITOLA MSG 18, E = 1,20 MM (9,60 KG/M2)</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">126,00</td>
+  <td class="col-value text-right">R$&nbsp;1.388,25</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;1.388,25</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">3.2</td>
+  <td colspan="4">INSTALAÇÕES ELÉTRICAS</td>
+  <td class="text-right bold">R$&nbsp;11.964,42</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">R$&nbsp;11.964,42</td>
+  <td class="text-right c-jul">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.1</td>
+  <td class="col-cod">101878</td>
+  <td class="col-desc">QUADRO DE DISTRIBUIÇÃO DE ENERGIA EM CHAPA DE AÇO GALVANIZADO, DE SOBREPOR, COM BARRA…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;615,87</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;615,87</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.2</td>
+  <td class="col-cod">101632</td>
+  <td class="col-desc">RELÉ FOTOELÉTRICO PARA COMANDO DE ILUMINAÇÃO EXTERNA 1000 W - FORNECIMENTO E INSTALAÇ…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;39,31</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;39,31</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.3</td>
+  <td class="col-cod">93653</td>
+  <td class="col-desc">DISJUNTOR MONOPOLAR TIPO DIN, CORRENTE NOMINAL DE 10A - FORNECIMENTO E INSTALAÇÃO. AF…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">5,00</td>
+  <td class="col-value text-right">R$&nbsp;65,73</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;65,73</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.4</td>
+  <td class="col-cod">93655</td>
+  <td class="col-desc">DISJUNTOR MONOPOLAR TIPO DIN, CORRENTE NOMINAL DE 20A - FORNECIMENTO E INSTALAÇÃO. AF…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;15,80</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;15,80</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.5</td>
+  <td class="col-cod">95727</td>
+  <td class="col-desc">ELETRODUTO RÍGIDO SOLDÁVEL, PVC, DN 25 MM (3/4"), APARENTE - FORNECIMENTO E INSTALAÇÃ…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">180,00</td>
+  <td class="col-value text-right">R$&nbsp;4.226,93</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;4.226,93</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.6</td>
+  <td class="col-cod">91947</td>
+  <td class="col-desc">SUPORTE PARAFUSADO COM PLACA DE ENCAIXE 4" X 2" BAIXO (0,30 M DO PISO) PARA PONTO ELÉ…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;12,64</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;12,64</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.7</td>
+  <td class="col-cod">91998</td>
+  <td class="col-desc">TOMADA BAIXA DE EMBUTIR (1 MÓDULO), 2P+T 10 A, SEM SUPORTE E SEM PLACA - FORNECIMENTO…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;28,48</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;28,48</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.8</td>
+  <td class="col-cod">91925</td>
+  <td class="col-desc">CABO DE COBRE FLEXÍVEL ISOLADO, 1,5 MM², ANTI-CHAMA 0,6/1,0 KV, PARA CIRCUITOS TERMIN…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">350,00</td>
+  <td class="col-value text-right">R$&nbsp;1.610,04</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;1.610,04</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.9</td>
+  <td class="col-cod">91929</td>
+  <td class="col-desc">CABO DE COBRE FLEXÍVEL ISOLADO, 4 MM², ANTI-CHAMA 0,6/1,0 KV, PARA CIRCUITOS TERMINAI…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">67,00</td>
+  <td class="col-value text-right">R$&nbsp;606,60</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;606,60</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.10</td>
+  <td class="col-cod">91941</td>
+  <td class="col-desc">CAIXA RETANGULAR 4" X 2" BAIXA (0,30 M DO PISO), PVC, INSTALADA EM PAREDE - FORNECIME…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;15,70</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;15,70</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.11</td>
+  <td class="col-cod">91941</td>
+  <td class="col-desc">CAIXA RETANGULAR 4" X 2" BAIXA (0,30 M DO PISO), PVC, INSTALADA EM PAREDE - FORNECIME…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;15,70</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;15,70</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.12</td>
+  <td class="col-cod">91936</td>
+  <td class="col-desc">CAIXA OCTOGONAL 4" X 4", PVC, INSTALADA EM LAJE - FORNECIMENTO E INSTALAÇÃO. AF_03/20…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">28,00</td>
+  <td class="col-value text-right">R$&nbsp;657,04</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;657,04</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.13</td>
+  <td class="col-cod">7583</td>
+  <td class="col-desc">BUCHA DE NYLON SEM ABA S8, COM PARAFUSO DE 4,80 X 50 MM EM ACO ZINCADO COM ROSCA SOBE…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">200,00</td>
+  <td class="col-value text-right">R$&nbsp;87,87</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;87,87</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.14</td>
+  <td class="col-cod">11250</td>
+  <td class="col-desc">CAIXA DE PASSAGEM/ LUZ / TELEFONIA, DE EMBUTIR, EM CHAPA DE ACO GALVANIZADO, DIMENSOE…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;65,97</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;65,97</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.15</td>
+  <td class="col-cod">91876</td>
+  <td class="col-desc">LUVA PARA ELETRODUTO, PVC, ROSCÁVEL, DN 32 MM (1"), PARA CIRCUITOS TERMINAIS, INSTALA…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">28,00</td>
+  <td class="col-value text-right">R$&nbsp;389,06</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;389,06</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.16</td>
+  <td class="col-cod">11929</td>
+  <td class="col-desc">ABRACADEIRA, GALVANIZADA/ZINCADA, ROSCA SEM FIM, PARAFUSO INOX, LARGURA FITA
+*12,6 A …</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">28,00</td>
+  <td class="col-value text-right">R$&nbsp;515,94</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;515,94</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.2.17</td>
+  <td class="col-cod">02.03.11.100.151</td>
+  <td class="col-desc">LUMINÁRIA TIPO CALHA, DE SOBREPOR, COM 2 LÂMPADAS LED DE 10 W - FORNECIMENTO E INSTAL…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">28,00</td>
+  <td class="col-value text-right">R$&nbsp;2.995,76</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;2.995,76</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">3.3</td>
+  <td colspan="4">INSTALAÇÕES HIDROSSANITÁRIAS</td>
+  <td class="text-right bold">R$&nbsp;18.254,33</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">R$&nbsp;18.254,33</td>
+  <td class="text-right c-jul">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.3.1</td>
+  <td class="col-cod">89511</td>
+  <td class="col-desc">TUBO PVC, SÉRIE R, ÁGUA PLUVIAL, DN 75 MM, FORNECIDO E INSTALADO EM RAMAL DE ENCAMINH…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">36,75</td>
+  <td class="col-value text-right">R$&nbsp;1.587,97</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;1.587,97</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.3.2</td>
+  <td class="col-cod">89576</td>
+  <td class="col-desc">TUBO PVC, SÉRIE R, ÁGUA PLUVIAL, DN 75 MM, FORNECIDO E INSTALADO EM CONDUTORES VERTIC…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">45,00</td>
+  <td class="col-value text-right">R$&nbsp;1.241,25</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;1.241,25</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.3.3</td>
+  <td class="col-cod">89512</td>
+  <td class="col-desc">TUBO PVC, SÉRIE R, ÁGUA PLUVIAL, DN 100 MM, FORNECIDO E INSTALADO EM RAMAL DE ENCAMIN…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">82,50</td>
+  <td class="col-value text-right">R$&nbsp;4.554,81</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;4.554,81</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.3.4</td>
+  <td class="col-cod">89585</td>
+  <td class="col-desc">JOELHO 45 GRAUS, PVC, SERIE R, ÁGUA PLUVIAL, DN 100 MM, JUNTA ELÁSTICA, FORNECIDO E I…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">10,00</td>
+  <td class="col-value text-right">R$&nbsp;490,85</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;490,85</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.3.5</td>
+  <td class="col-cod">89743</td>
+  <td class="col-desc">CURVA LONGA 90 GRAUS, PVC, SERIE NORMAL, ESGOTO PREDIAL, DN 75 MM, JUNTA ELÁSTICA, FO…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">16,00</td>
+  <td class="col-value text-right">R$&nbsp;1.012,78</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;1.012,78</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.3.6</td>
+  <td class="col-cod">89687</td>
+  <td class="col-desc">TÊ, PVC, SERIE R, ÁGUA PLUVIAL, DN 75 X 75 MM, JUNTA ELÁSTICA, FORNECIDO E INSTALADO …</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">2,00</td>
+  <td class="col-value text-right">R$&nbsp;111,64</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;111,64</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.3.7</td>
+  <td class="col-cod">2003642</td>
+  <td class="col-desc">CAIXA DE LIGAÇÃO E PASSAGEM - CLP 01 - AREIA E BRITA COMERCIAIS</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">4,00</td>
+  <td class="col-value text-right">R$&nbsp;6.371,20</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;6.371,20</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.3.8</td>
+  <td class="col-cod">S09752</td>
+  <td class="col-desc">RALO HEMISFÉRICO EM Fº Fº, TIPO ABACAXI Ø 75MM</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">16,00</td>
+  <td class="col-value text-right">R$&nbsp;643,81</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;643,81</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.3.9</td>
+  <td class="col-cod">S02497</td>
+  <td class="col-desc">ESCAVAÇÃO MANUAL DE VALA OU CAVA EM MATERIAL DE 1ª CATEGORIA, PROFUNDIDADE ATÉ 1,50M</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">24,40</td>
+  <td class="col-value text-right">R$&nbsp;1.482,48</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;1.482,48</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.3.10</td>
+  <td class="col-cod">93382</td>
+  <td class="col-desc">REATERRO MANUAL DE VALAS, COM COMPACTADOR DE SOLOS DE PERCUSSÃO. AF_08/2023</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">24,40</td>
+  <td class="col-value text-right">R$&nbsp;757,53</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;757,53</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">3.4</td>
+  <td colspan="4">INSTALAÇÃO SPDA</td>
+  <td class="text-right bold">R$&nbsp;24.042,03</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">R$&nbsp;24.042,03</td>
+  <td class="text-right c-jul">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.1</td>
+  <td class="col-cod">171274</td>
+  <td class="col-desc">CABO DE COBRE NÚ 70MM2</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">150,00</td>
+  <td class="col-value text-right">R$&nbsp;11.194,03</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;11.194,03</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.2</td>
+  <td class="col-cod">S13047</td>
+  <td class="col-desc">LAUDO DE VISTORIA DE SPDA E ART COM MEDIÇÃO DE RESISTÊNCIA ÔHMICA DO SOLO, MEDIÇÃO DE…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;1.613,53</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;1.613,53</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.3</td>
+  <td class="col-cod">M3934</td>
+  <td class="col-desc">ARRUELA LISA EM AÇO INOX PARA PARAFUSO - D = 8,4 MM (M8)</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">80,00</td>
+  <td class="col-value text-right">R$&nbsp;15,85</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;15,85</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.4</td>
+  <td class="col-cod">M3933</td>
+  <td class="col-desc">PORCA SEXTAVADA EM AÇO INOX PARA PARAFUSO - D = 8 MM (M8)</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">80,00</td>
+  <td class="col-value text-right">R$&nbsp;42,04</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;42,04</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.5</td>
+  <td class="col-cod">1579</td>
+  <td class="col-desc">TERMINAL A COMPRESSAO EM COBRE ESTANHADO PARA CABO 70 MM2, 1 FURO E 1 COMPRESSAO, PAR…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">80,00</td>
+  <td class="col-value text-right">R$&nbsp;527,20</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;527,20</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.6</td>
+  <td class="col-cod">2060-02-16 00:00:00</td>
+  <td class="col-desc">TERMINAL OU CONECTOR DE PRESSAO PARA CABO 70MM2</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">80,00</td>
+  <td class="col-value text-right">R$&nbsp;1.316,29</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;1.316,29</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.7</td>
+  <td class="col-cod">95806</td>
+  <td class="col-desc">CONDULETE DE PVC, TIPO B, PARA ELETRODUTO DE PVC SOLDÁVEL DN 32 MM (1''), APARENTE
+- …</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">24,00</td>
+  <td class="col-value text-right">R$&nbsp;781,50</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;781,50</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.8</td>
+  <td class="col-cod">ELE-063</td>
+  <td class="col-desc">BUCHA E ARRUELA DE ALUMÍNIO 1"</td>
+  <td class="col-un text-center">UD</td>
+  <td class="col-qtd text-right">80,00</td>
+  <td class="col-value text-right">R$&nbsp;233,62</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;233,62</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.9</td>
+  <td class="col-cod">I048458</td>
+  <td class="col-desc">ABRACADEIRA TIPO D COM CUNHA P/ ELETRODUTO Ø 1" - TEL-095</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">145,00</td>
+  <td class="col-value text-right">R$&nbsp;238,58</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;238,58</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.10</td>
+  <td class="col-cod">S02497</td>
+  <td class="col-desc">ESCAVAÇÃO MANUAL DE VALA OU CAVA EM MATERIAL DE 1ª CATEGORIA, PROFUNDIDADE ATÉ 1,50M</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">30,00</td>
+  <td class="col-value text-right">R$&nbsp;1.822,73</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;1.822,73</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.11</td>
+  <td class="col-cod">I12879</td>
+  <td class="col-desc">EXECUÇÃO DE CORTES EM SERRA-FITA E FURAÇÕES (MAX=8 FUROS) EM PEÇAS METÁLICAS W310 X 4…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">80,00</td>
+  <td class="col-value text-right">R$&nbsp;814,58</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;814,58</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.12</td>
+  <td class="col-cod">10062 - IFSC</td>
+  <td class="col-desc">PARAFUSO SEXTAVADO MA 8 X 180 CLASSE 70 INOX 304/A2 PASSIVADO</td>
+  <td class="col-un text-center">UNID</td>
+  <td class="col-qtd text-right">80,00</td>
+  <td class="col-value text-right">R$&nbsp;1.660,17</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;1.660,17</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.13</td>
+  <td class="col-cod">91864</td>
+  <td class="col-desc">ELETRODUTO RÍGIDO ROSCÁVEL, PVC, DN 32 MM (1"), PARA CIRCUITOS TERMINAIS, INSTALADO E…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">150,00</td>
+  <td class="col-value text-right">R$&nbsp;2.850,52</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;2.850,52</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.4.14</td>
+  <td class="col-cod">93382</td>
+  <td class="col-desc">REATERRO MANUAL DE VALAS, COM COMPACTADOR DE SOLOS DE PERCUSSÃO. AF_08/2023</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">30,00</td>
+  <td class="col-value text-right">R$&nbsp;931,39</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;931,39</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">3.5</td>
+  <td colspan="4">TELHAMENTO A</td>
+  <td class="text-right bold">R$&nbsp;77.370,74</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">R$&nbsp;77.370,74</td>
+  <td class="text-right c-jul">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.5.1</td>
+  <td class="col-cod">02.01.06.100.47</td>
+  <td class="col-desc">CUMEEIRA PARA TELHA METÁLICA (AÇO)</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">45,45</td>
+  <td class="col-value text-right">R$&nbsp;4.436,37</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;4.436,37</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.5.2</td>
+  <td class="col-cod">94216</td>
+  <td class="col-desc">TELHAMENTO COM TELHA METÁLICA TERMOACÚSTICA E = 30 MM, COM ATÉ 2 ÁGUAS, INCLUSO IÇAME…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">255,00</td>
+  <td class="col-value text-right">R$&nbsp;55.593,61</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;55.593,61</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.5.3</td>
+  <td class="col-cod">40784</td>
+  <td class="col-desc">CALHA QUADRADA DE CHAPA DE ACO GALVANIZADA NUM 24, CORTE 100 CM</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">107,80</td>
+  <td class="col-value text-right">R$&nbsp;11.002,48</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;11.002,48</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.5.4</td>
+  <td class="col-cod">100327</td>
+  <td class="col-desc">RUFO EXTERNO/INTERNO EM CHAPA DE AÇO GALVANIZADO NÚMERO 26, CORTE DE 33 CM, INCLUSO I…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">62,40</td>
+  <td class="col-value text-right">R$&nbsp;3.899,86</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;3.899,86</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.5.5</td>
+  <td class="col-cod">4016</td>
+  <td class="col-desc">MANTA ASFALTICA ELASTOMERICA TIPO GLASS 3 MM, TIPO II, CLASSE C, ACABAMENTO PP (NBR 9…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">57,00</td>
+  <td class="col-value text-right">R$&nbsp;2.438,42</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;2.438,42</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">3.6</td>
+  <td colspan="4">PPCI</td>
+  <td class="text-right bold">R$&nbsp;2.451,09</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">R$&nbsp;2.451,09</td>
+  <td class="text-right c-jul">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.6.1</td>
+  <td class="col-cod">43727</td>
+  <td class="col-desc">BLOCO AUTONOMO C/ BATERIA P/ ILUMINACAO DE EMERGENCIA C/ 2 FAROIS DE 55W</td>
+  <td class="col-un text-center">PC</td>
+  <td class="col-qtd text-right">3,00</td>
+  <td class="col-value text-right">R$&nbsp;637,27</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;637,27</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.6.2</td>
+  <td class="col-cod">I067067</td>
+  <td class="col-desc">SINALIZ DE EMERGENCIA (SAIDA) ACRILICA AUTONOMA</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">2,00</td>
+  <td class="col-value text-right">R$&nbsp;244,22</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;244,22</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.6.3</td>
+  <td class="col-cod">95727</td>
+  <td class="col-desc">ELETRODUTO RÍGIDO SOLDÁVEL, PVC, DN 25 MM (3/4"), APARENTE - FORNECIMENTO E INSTALAÇÃ…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">30,00</td>
+  <td class="col-value text-right">R$&nbsp;704,49</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;704,49</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.6.4</td>
+  <td class="col-cod">91947</td>
+  <td class="col-desc">SUPORTE PARAFUSADO COM PLACA DE ENCAIXE 4" X 2" BAIXO (0,30 M DO PISO) PARA PONTO ELÉ…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">2,00</td>
+  <td class="col-value text-right">R$&nbsp;25,27</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;25,27</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.6.5</td>
+  <td class="col-cod">91998</td>
+  <td class="col-desc">TOMADA BAIXA DE EMBUTIR (1 MÓDULO), 2P+T 10 A, SEM SUPORTE E SEM PLACA - FORNECIMENTO…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">2,00</td>
+  <td class="col-value text-right">R$&nbsp;56,96</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;56,96</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.6.6</td>
+  <td class="col-cod">91925</td>
+  <td class="col-desc">CABO DE COBRE FLEXÍVEL ISOLADO, 1,5 MM², ANTI-CHAMA 0,6/1,0 KV, PARA CIRCUITOS TERMIN…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">80,00</td>
+  <td class="col-value text-right">R$&nbsp;368,01</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;368,01</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.6.7</td>
+  <td class="col-cod">91941</td>
+  <td class="col-desc">CAIXA RETANGULAR 4" X 2" BAIXA (0,30 M DO PISO), PVC, INSTALADA EM PAREDE - FORNECIME…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">5,00</td>
+  <td class="col-value text-right">R$&nbsp;78,48</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;78,48</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.6.8</td>
+  <td class="col-cod">7583</td>
+  <td class="col-desc">BUCHA DE NYLON SEM ABA S8, COM PARAFUSO DE 4,80 X 50 MM EM ACO ZINCADO COM ROSCA SOBE…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">30,00</td>
+  <td class="col-value text-right">R$&nbsp;13,18</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;13,18</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.6.9</td>
+  <td class="col-cod">91876</td>
+  <td class="col-desc">LUVA PARA ELETRODUTO, PVC, ROSCÁVEL, DN 32 MM (1"), PARA CIRCUITOS TERMINAIS, INSTALA…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">10,00</td>
+  <td class="col-value text-right">R$&nbsp;138,95</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;138,95</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">3.6.10</td>
+  <td class="col-cod">11929</td>
+  <td class="col-desc">ABRACADEIRA, GALVANIZADA/ZINCADA, ROSCA SEM FIM, PARAFUSO INOX, LARGURA FITA
+*12,6 A …</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">10,00</td>
+  <td class="col-value text-right">R$&nbsp;184,26</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;184,26</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-chapter">
+  <td colspan="12"><span class="ch-num">4</span> COBERTURA B</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">4.1</td>
+  <td colspan="4">ESTRUTURAS</td>
+  <td class="text-right bold">R$&nbsp;0,00</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">–</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">4.1.1</td>
+  <td colspan="4">FUNDAÇÕES</td>
+  <td class="text-right bold">R$&nbsp;0,00</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">–</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">4.1.1.1</td>
+  <td colspan="4">BLOCOS</td>
+  <td class="text-right bold">R$&nbsp;125.677,85</td>
+  <td class="text-right c-done">R$&nbsp;33.445,79</td>
+  <td class="text-right c-done">26,61%</td>
+  <td class="text-right c-jun">R$&nbsp;92.232,06</td>
+  <td class="text-right c-jun">73,39%</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">0,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.1.1</td>
+  <td class="col-cod">96522</td>
+  <td class="col-desc">ESCAVAÇÃO MANUAL PARA BLOCO DE COROAMENTO OU SAPATA (SEM ESCAVAÇÃO PARA COLOCAÇÃO DE …</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">46,66</td>
+  <td class="col-value text-right">R$&nbsp;8.252,42</td>
+  <td class="text-right c-done small">R$&nbsp;5.859,47</td>
+  <td class="text-right c-done-pct small">71,00%</td>
+  <td class="text-right c-jun small">R$&nbsp;2.392,96</td>
+  <td class="text-right c-jun-pct small">29,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.1.2</td>
+  <td class="col-cod">96555</td>
+  <td class="col-desc">CONCRETAGEM DE BLOCO DE COROAMENTO OU VIGA BALDRAME, FCK 30 MPA, COM USO DE JERICA - …</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">46,66</td>
+  <td class="col-value text-right">R$&nbsp;40.831,24</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;40.831,24</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.1.3</td>
+  <td class="col-cod">96545</td>
+  <td class="col-desc">ARMAÇÃO DE BLOCO UTILIZANDO AÇO CA-50 DE 8 MM - MONTAGEM. AF_01/2024</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">700,00</td>
+  <td class="col-value text-right">R$&nbsp;12.608,95</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;12.608,95</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.1.4</td>
+  <td class="col-cod">96546</td>
+  <td class="col-desc">ARMAÇÃO DE BLOCO UTILIZANDO AÇO CA-50 DE 10 MM - MONTAGEM. AF_01/2024</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">2.134,00</td>
+  <td class="col-value text-right">R$&nbsp;33.200,07</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;33.200,07</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.1.5</td>
+  <td class="col-cod">96531</td>
+  <td class="col-desc">FABRICAÇÃO, MONTAGEM E DESMONTAGEM DE FÔRMA PARA BLOCO DE COROAMENTO, EM MADEIRA SERR…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">258,40</td>
+  <td class="col-value text-right">R$&nbsp;30.785,17</td>
+  <td class="text-right c-done small">R$&nbsp;27.586,32</td>
+  <td class="text-right c-done-pct small">89,61%</td>
+  <td class="text-right c-jun small">R$&nbsp;3.198,85</td>
+  <td class="text-right c-jun-pct small">10,39%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">4.1.1.2</td>
+  <td colspan="4">VIGAS</td>
+  <td class="text-right bold">R$&nbsp;114.758,27</td>
+  <td class="text-right c-done">R$&nbsp;27.180,74</td>
+  <td class="text-right c-done">23,69%</td>
+  <td class="text-right c-jun">R$&nbsp;87.577,53</td>
+  <td class="text-right c-jun">76,31%</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">0,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.2.1</td>
+  <td class="col-cod">96524</td>
+  <td class="col-desc">ESCAVAÇÃO MECANIZADA PARA VIGA BALDRAME OU SAPATA CORRIDA COM MINI- ESCAVADEIRA (SEM …</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">29,48</td>
+  <td class="col-value text-right">R$&nbsp;5.298,23</td>
+  <td class="text-right c-done small">R$&nbsp;3.590,87</td>
+  <td class="text-right c-done-pct small">67,77%</td>
+  <td class="text-right c-jun small">R$&nbsp;1.707,37</td>
+  <td class="text-right c-jun-pct small">32,23%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.2.2</td>
+  <td class="col-cod">96539</td>
+  <td class="col-desc">FABRICAÇÃO, MONTAGEM E DESMONTAGEM DE FÔRMA PARA VIGA BALDRAME, EM CHAPA DE MADEIRA C…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">353,10</td>
+  <td class="col-value text-right">R$&nbsp;55.512,07</td>
+  <td class="text-right c-done small">R$&nbsp;23.589,88</td>
+  <td class="text-right c-done-pct small">42,50%</td>
+  <td class="text-right c-jun small">R$&nbsp;31.922,19</td>
+  <td class="text-right c-jun-pct small">57,50%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.2.3</td>
+  <td class="col-cod">96555</td>
+  <td class="col-desc">CONCRETAGEM DE BLOCO DE COROAMENTO OU VIGA BALDRAME, FCK 30 MPA, COM USO DE JERICA - …</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">29,48</td>
+  <td class="col-value text-right">R$&nbsp;25.797,36</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;25.797,36</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.2.4</td>
+  <td class="col-cod">104916</td>
+  <td class="col-desc">ARMAÇÃO DE SAPATA ISOLADA, VIGA BALDRAME E SAPATA CORRIDA UTILIZANDO AÇO CA-60 DE 5 M…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">306,00</td>
+  <td class="col-value text-right">R$&nbsp;5.862,50</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;5.862,50</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.2.5</td>
+  <td class="col-cod">104917</td>
+  <td class="col-desc">ARMAÇÃO DE SAPATA ISOLADA, VIGA BALDRAME E SAPATA CORRIDA UTILIZANDO AÇO CA-50 DE 6,3…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">138,00</td>
+  <td class="col-value text-right">R$&nbsp;2.393,04</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;2.393,04</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.2.6</td>
+  <td class="col-cod">104919</td>
+  <td class="col-desc">ARMAÇÃO DE SAPATA ISOLADA, VIGA BALDRAME E SAPATA CORRIDA UTILIZANDO AÇO CA-50 DE 10 …</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">608,00</td>
+  <td class="col-value text-right">R$&nbsp;8.463,92</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;8.463,92</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.1.2.7</td>
+  <td class="col-cod">104920</td>
+  <td class="col-desc">ARMAÇÃO DE BLOCO, SAPATA ISOLADA, VIGA BALDRAME E SAPATA CORRIDA UTILIZANDO AÇO CA-50…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">975,00</td>
+  <td class="col-value text-right">R$&nbsp;11.431,14</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;11.431,14</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">4.1.2</td>
+  <td colspan="4">METÁLICAS</td>
+  <td class="text-right bold">R$&nbsp;233.331,96</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">R$&nbsp;233.331,96</td>
+  <td class="text-right c-jun">100,00%</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">0,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.2.1</td>
+  <td class="col-cod">104314</td>
+  <td class="col-desc">TRAMA DE AÇO COMPOSTA POR TERÇAS PARA TELHADOS DE ATÉ 2 ÁGUAS PARA TELHA ONDULADA DE …</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">3.969,70</td>
+  <td class="col-value text-right">R$&nbsp;47.157,28</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;47.157,28</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.2.2</td>
+  <td class="col-cod">100729</td>
+  <td class="col-desc">PINTURA COM TINTA EPOXÍDICA DE ACABAMENTO PULVERIZADA SOBRE PERFIL METÁLICO EXECUTADO…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">804,40</td>
+  <td class="col-value text-right">R$&nbsp;17.801,76</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;17.801,76</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.2.3</td>
+  <td class="col-cod">100763</td>
+  <td class="col-desc">VIGA METÁLICA EM PERFIL LAMINADO OU SOLDADO EM AÇO ESTRUTURAL, COM CONEXÕES PARAFUSAD…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">4.643,70</td>
+  <td class="col-value text-right">R$&nbsp;78.805,63</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;78.805,63</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.2.4</td>
+  <td class="col-cod">100767</td>
+  <td class="col-desc">CONTRAVENTAMENTO COM CANTONEIRAS DE AÇO, ABAS IGUAIS, COM CONEXÕES PARAFUSADAS, INCLU…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">418,30</td>
+  <td class="col-value text-right">R$&nbsp;7.451,87</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;7.451,87</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.2.5</td>
+  <td class="col-cod">100765</td>
+  <td class="col-desc">PILAR METÁLICO PERFIL LAMINADO/SOLDADO EM AÇO ESTRUTURAL, COM CONEXÕES PARAFUSADAS, I…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">1.511,30</td>
+  <td class="col-value text-right">R$&nbsp;22.627,01</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;22.627,01</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.1.2.6</td>
+  <td class="col-cod">15.01.029</td>
+  <td class="col-desc">SERVIÇO GALVANIZACAO A FOGO - ESTRUTURAS</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">10.543,00</td>
+  <td class="col-value text-right">R$&nbsp;59.488,41</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;59.488,41</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">4.2</td>
+  <td colspan="4">INSTALAÇÕES ELÉTRICAS</td>
+  <td class="text-right bold">R$&nbsp;10.542,19</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">R$&nbsp;10.542,19</td>
+  <td class="text-right c-jun">100,00%</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">0,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.1</td>
+  <td class="col-cod">101878</td>
+  <td class="col-desc">QUADRO DE DISTRIBUIÇÃO DE ENERGIA EM CHAPA DE AÇO GALVANIZADO, DE SOBREPOR, COM BARRA…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;615,87</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;615,87</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.2</td>
+  <td class="col-cod">101632</td>
+  <td class="col-desc">RELÉ FOTOELÉTRICO PARA COMANDO DE ILUMINAÇÃO EXTERNA 1000 W - FORNECIMENTO E INSTALAÇ…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;39,31</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;39,31</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.3</td>
+  <td class="col-cod">93653</td>
+  <td class="col-desc">DISJUNTOR MONOPOLAR TIPO DIN, CORRENTE NOMINAL DE 10A - FORNECIMENTO E INSTALAÇÃO. AF…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;13,15</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;13,15</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.4</td>
+  <td class="col-cod">93655</td>
+  <td class="col-desc">DISJUNTOR MONOPOLAR TIPO DIN, CORRENTE NOMINAL DE 20A - FORNECIMENTO E INSTALAÇÃO. AF…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;15,80</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;15,80</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.5</td>
+  <td class="col-cod">95727</td>
+  <td class="col-desc">ELETRODUTO RÍGIDO SOLDÁVEL, PVC, DN 25 MM (3/4"), APARENTE - FORNECIMENTO E INSTALAÇÃ…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">130,00</td>
+  <td class="col-value text-right">R$&nbsp;3.052,78</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;3.052,78</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.6</td>
+  <td class="col-cod">91947</td>
+  <td class="col-desc">SUPORTE PARAFUSADO COM PLACA DE ENCAIXE 4" X 2" BAIXO (0,30 M DO PISO) PARA PONTO ELÉ…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;12,64</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;12,64</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.7</td>
+  <td class="col-cod">91998</td>
+  <td class="col-desc">TOMADA BAIXA DE EMBUTIR (1 MÓDULO), 2P+T 10 A, SEM SUPORTE E SEM PLACA - FORNECIMENTO…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;28,48</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;28,48</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.8</td>
+  <td class="col-cod">91925</td>
+  <td class="col-desc">CABO DE COBRE FLEXÍVEL ISOLADO, 1,5 MM², ANTI-CHAMA 0,6/1,0 KV, PARA CIRCUITOS TERMIN…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">389,00</td>
+  <td class="col-value text-right">R$&nbsp;1.789,44</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;1.789,44</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.9</td>
+  <td class="col-cod">91929</td>
+  <td class="col-desc">CABO DE COBRE FLEXÍVEL ISOLADO, 4 MM², ANTI-CHAMA 0,6/1,0 KV, PARA CIRCUITOS TERMINAI…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">23,02</td>
+  <td class="col-value text-right">R$&nbsp;208,42</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;208,42</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.10</td>
+  <td class="col-cod">91941</td>
+  <td class="col-desc">CAIXA RETANGULAR 4" X 2" BAIXA (0,30 M DO PISO), PVC, INSTALADA EM PAREDE - FORNECIME…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;15,70</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;15,70</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.11</td>
+  <td class="col-cod">91941</td>
+  <td class="col-desc">CAIXA RETANGULAR 4" X 2" BAIXA (0,30 M DO PISO), PVC, INSTALADA EM PAREDE - FORNECIME…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;15,70</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;15,70</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.12</td>
+  <td class="col-cod">91936</td>
+  <td class="col-desc">CAIXA OCTOGONAL 4" X 4", PVC, INSTALADA EM LAJE - FORNECIMENTO E INSTALAÇÃO. AF_03/20…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">28,00</td>
+  <td class="col-value text-right">R$&nbsp;657,04</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;657,04</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.13</td>
+  <td class="col-cod">7583</td>
+  <td class="col-desc">BUCHA DE NYLON SEM ABA S8, COM PARAFUSO DE 4,80 X 50 MM EM ACO ZINCADO COM ROSCA SOBE…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">253,00</td>
+  <td class="col-value text-right">R$&nbsp;111,15</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;111,15</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.14</td>
+  <td class="col-cod">11250</td>
+  <td class="col-desc">CAIXA DE PASSAGEM/ LUZ / TELEFONIA, DE EMBUTIR, EM CHAPA DE ACO GALVANIZADO, DIMENSOE…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;65,97</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;65,97</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.15</td>
+  <td class="col-cod">91876</td>
+  <td class="col-desc">LUVA PARA ELETRODUTO, PVC, ROSCÁVEL, DN 32 MM (1"), PARA CIRCUITOS TERMINAIS, INSTALA…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">28,00</td>
+  <td class="col-value text-right">R$&nbsp;389,06</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;389,06</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.16</td>
+  <td class="col-cod">11929</td>
+  <td class="col-desc">ABRACADEIRA, GALVANIZADA/ZINCADA, ROSCA SEM FIM, PARAFUSO INOX, LARGURA FITA
+*12,6 A …</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">28,00</td>
+  <td class="col-value text-right">R$&nbsp;515,94</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;515,94</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.2.17</td>
+  <td class="col-cod">02.03.11.100.151</td>
+  <td class="col-desc">LUMINÁRIA TIPO CALHA, DE SOBREPOR, COM 2 LÂMPADAS LED DE 10 W - FORNECIMENTO E INSTAL…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">28,00</td>
+  <td class="col-value text-right">R$&nbsp;2.995,76</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;2.995,76</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">4.3</td>
+  <td colspan="4">INSTALAÇÕES HIDROSSANITÁRIAS</td>
+  <td class="text-right bold">R$&nbsp;54.821,55</td>
+  <td class="text-right c-done">R$&nbsp;2.006,22</td>
+  <td class="text-right c-done">3,66%</td>
+  <td class="text-right c-jun">R$&nbsp;52.815,33</td>
+  <td class="text-right c-jun">96,34%</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">0,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.1</td>
+  <td class="col-cod">94227</td>
+  <td class="col-desc">CALHA EM CHAPA DE AÇO GALVANIZADO NÚMERO 24, DESENVOLVIMENTO DE 33 CM, INCLUSO TRANSP…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">42,95</td>
+  <td class="col-value text-right">R$&nbsp;2.956,96</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;2.956,96</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.2</td>
+  <td class="col-cod">94228</td>
+  <td class="col-desc">CALHA EM CHAPA DE AÇO GALVANIZADO NÚMERO 24, DESENVOLVIMENTO DE 50 CM, INCLUSO TRANSP…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">105,40</td>
+  <td class="col-value text-right">R$&nbsp;9.821,41</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;9.821,41</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.3</td>
+  <td class="col-cod">89511</td>
+  <td class="col-desc">TUBO PVC, SÉRIE R, ÁGUA PLUVIAL, DN 75 MM, FORNECIDO E INSTALADO EM RAMAL DE ENCAMINH…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">148,50</td>
+  <td class="col-value text-right">R$&nbsp;6.416,69</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;6.416,69</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.4</td>
+  <td class="col-cod">89576</td>
+  <td class="col-desc">TUBO PVC, SÉRIE R, ÁGUA PLUVIAL, DN 75 MM, FORNECIDO E INSTALADO EM CONDUTORES VERTIC…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">36,00</td>
+  <td class="col-value text-right">R$&nbsp;993,00</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;993,00</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.5</td>
+  <td class="col-cod">89512</td>
+  <td class="col-desc">TUBO PVC, SÉRIE R, ÁGUA PLUVIAL, DN 100 MM, FORNECIDO E INSTALADO EM RAMAL DE ENCAMIN…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">12,00</td>
+  <td class="col-value text-right">R$&nbsp;662,52</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;662,52</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.6</td>
+  <td class="col-cod">90702</td>
+  <td class="col-desc">TUBO DE PVC CORRUGADO DE DUPLA PAREDE PARA REDE COLETORA DE ESGOTO, DN 200 MM, JUNTA …</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">117,00</td>
+  <td class="col-value text-right">R$&nbsp;13.462,37</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;13.462,37</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.7</td>
+  <td class="col-cod">89585</td>
+  <td class="col-desc">JOELHO 45 GRAUS, PVC, SERIE R, ÁGUA PLUVIAL, DN 100 MM, JUNTA ELÁSTICA, FORNECIDO E I…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">58,00</td>
+  <td class="col-value text-right">R$&nbsp;2.846,93</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;2.846,93</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.8</td>
+  <td class="col-cod">89687</td>
+  <td class="col-desc">TÊ, PVC, SERIE R, ÁGUA PLUVIAL, DN 75 X 75 MM, JUNTA ELÁSTICA, FORNECIDO E INSTALADO …</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">11,00</td>
+  <td class="col-value text-right">R$&nbsp;614,04</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;614,04</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.9</td>
+  <td class="col-cod">2003642</td>
+  <td class="col-desc">CAIXA DE LIGAÇÃO E PASSAGEM - CLP 01 - AREIA E BRITA COMERCIAIS</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">6,00</td>
+  <td class="col-value text-right">R$&nbsp;9.556,80</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;9.556,80</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.10</td>
+  <td class="col-cod">S09752</td>
+  <td class="col-desc">RALO HEMISFÉRICO EM Fº Fº, TIPO ABACAXI Ø 75MM</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">26,00</td>
+  <td class="col-value text-right">R$&nbsp;1.046,19</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;1.046,19</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.11</td>
+  <td class="col-cod">S02497</td>
+  <td class="col-desc">ESCAVAÇÃO MANUAL DE VALA OU CAVA EM MATERIAL DE 1ª CATEGORIA, PROFUNDIDADE ATÉ 1,50M</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">70,20</td>
+  <td class="col-value text-right">R$&nbsp;4.265,18</td>
+  <td class="text-right c-done small">R$&nbsp;2.006,22</td>
+  <td class="text-right c-done-pct small">47,04%</td>
+  <td class="text-right c-jun small">R$&nbsp;2.258,97</td>
+  <td class="text-right c-jun-pct small">52,96%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.3.12</td>
+  <td class="col-cod">93382</td>
+  <td class="col-desc">REATERRO MANUAL DE VALAS, COM COMPACTADOR DE SOLOS DE PERCUSSÃO. AF_08/2023</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">70,20</td>
+  <td class="col-value text-right">R$&nbsp;2.179,45</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;2.179,45</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">4.4</td>
+  <td colspan="4">INSTALAÇÃO SPDA</td>
+  <td class="text-right bold">R$&nbsp;19.483,21</td>
+  <td class="text-right c-done">R$&nbsp;838,46</td>
+  <td class="text-right c-done">4,30%</td>
+  <td class="text-right c-jun">R$&nbsp;18.644,76</td>
+  <td class="text-right c-jun">95,70%</td>
+  <td class="text-right c-jul">–</td>
+  <td class="text-right c-jul">0,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.1</td>
+  <td class="col-cod">171274</td>
+  <td class="col-desc">CABO DE COBRE NÚ 70MM2</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">156,00</td>
+  <td class="col-value text-right">R$&nbsp;11.641,79</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;11.641,79</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.2</td>
+  <td class="col-cod">S13047</td>
+  <td class="col-desc">LAUDO DE VISTORIA DE SPDA E ART COM MEDIÇÃO DE RESISTÊNCIA ÔHMICA DO SOLO, MEDIÇÃO DE…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">1,00</td>
+  <td class="col-value text-right">R$&nbsp;1.613,53</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;1.613,53</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.3</td>
+  <td class="col-cod">M3934</td>
+  <td class="col-desc">ARRUELA LISA EM AÇO INOX PARA PARAFUSO - D = 8,4 MM (M8)</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">20,00</td>
+  <td class="col-value text-right">R$&nbsp;3,96</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;3,96</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.4</td>
+  <td class="col-cod">M3933</td>
+  <td class="col-desc">PORCA SEXTAVADA EM AÇO INOX PARA PARAFUSO - D = 8 MM (M8)</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">20,00</td>
+  <td class="col-value text-right">R$&nbsp;10,51</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;10,51</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.5</td>
+  <td class="col-cod">1579</td>
+  <td class="col-desc">TERMINAL A COMPRESSAO EM COBRE ESTANHADO PARA CABO 70 MM2, 1 FURO E 1 COMPRESSAO, PAR…</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">20,00</td>
+  <td class="col-value text-right">R$&nbsp;131,80</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;131,80</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.6</td>
+  <td class="col-cod">2060-02-16 00:00:00</td>
+  <td class="col-desc">TERMINAL OU CONECTOR DE PRESSAO PARA CABO 70MM2</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">20,00</td>
+  <td class="col-value text-right">R$&nbsp;329,07</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;329,07</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.7</td>
+  <td class="col-cod">95806</td>
+  <td class="col-desc">CONDULETE DE PVC, TIPO B, PARA ELETRODUTO DE PVC SOLDÁVEL DN 32 MM (1''), APARENTE
+- …</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">24,00</td>
+  <td class="col-value text-right">R$&nbsp;781,50</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;781,50</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.8</td>
+  <td class="col-cod">ELE-063</td>
+  <td class="col-desc">BUCHA E ARRUELA DE ALUMÍNIO 1"</td>
+  <td class="col-un text-center">UD</td>
+  <td class="col-qtd text-right">20,00</td>
+  <td class="col-value text-right">R$&nbsp;58,41</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;58,41</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.9</td>
+  <td class="col-cod">I048458</td>
+  <td class="col-desc">ABRACADEIRA TIPO D COM CUNHA P/ ELETRODUTO Ø 1" - TEL-095</td>
+  <td class="col-un text-center">UN</td>
+  <td class="col-qtd text-right">38,00</td>
+  <td class="col-value text-right">R$&nbsp;62,52</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;62,52</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.10</td>
+  <td class="col-cod">S02497</td>
+  <td class="col-desc">ESCAVAÇÃO MANUAL DE VALA OU CAVA EM MATERIAL DE 1ª CATEGORIA, PROFUNDIDADE ATÉ 1,50M</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">13,80</td>
+  <td class="col-value text-right">R$&nbsp;838,45</td>
+  <td class="text-right c-done small">R$&nbsp;838,46</td>
+  <td class="text-right c-done-pct small">100,00%</td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.11</td>
+  <td class="col-cod">I12879</td>
+  <td class="col-desc">EXECUÇÃO DE CORTES EM SERRA-FITA E FURAÇÕES (MAX=8 FUROS) EM PEÇAS METÁLICAS W310 X 4…</td>
+  <td class="col-un text-center">KG</td>
+  <td class="col-qtd text-right">20,00</td>
+  <td class="col-value text-right">R$&nbsp;203,65</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;203,65</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.12</td>
+  <td class="col-cod">10062 - IFSC</td>
+  <td class="col-desc">PARAFUSO SEXTAVADO MA 8 X 180 CLASSE 70 INOX 304/A2 PASSIVADO</td>
+  <td class="col-un text-center">UNID</td>
+  <td class="col-qtd text-right">20,00</td>
+  <td class="col-value text-right">R$&nbsp;415,04</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;415,04</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.13</td>
+  <td class="col-cod">91864</td>
+  <td class="col-desc">ELETRODUTO RÍGIDO ROSCÁVEL, PVC, DN 32 MM (1"), PARA CIRCUITOS TERMINAIS, INSTALADO E…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">156,00</td>
+  <td class="col-value text-right">R$&nbsp;2.964,54</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;2.964,54</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.4.14</td>
+  <td class="col-cod">93382</td>
+  <td class="col-desc">REATERRO MANUAL DE VALAS, COM COMPACTADOR DE SOLOS DE PERCUSSÃO. AF_08/2023</td>
+  <td class="col-un text-center">M3</td>
+  <td class="col-qtd text-right">13,80</td>
+  <td class="col-value text-right">R$&nbsp;428,44</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">R$&nbsp;428,44</td>
+  <td class="text-right c-jun-pct small">100,00%</td>
+  <td class="text-right c-jul small">–</td>
+  <td class="text-right c-jul-pct small"></td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">4.5</td>
+  <td colspan="4">TELHAMENTO B</td>
+  <td class="text-right bold">R$&nbsp;143.392,09</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">R$&nbsp;143.392,09</td>
+  <td class="text-right c-jul">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.5.1</td>
+  <td class="col-cod">02.01.06.100.47</td>
+  <td class="col-desc">CUMEEIRA PARA TELHA METÁLICA (AÇO)</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">190,95</td>
+  <td class="col-value text-right">R$&nbsp;18.638,66</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;18.638,66</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.5.2</td>
+  <td class="col-cod">100327</td>
+  <td class="col-desc">RUFO EXTERNO/INTERNO EM CHAPA DE AÇO GALVANIZADO NÚMERO 26, CORTE DE 33 CM, INCLUSO I…</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">59,90</td>
+  <td class="col-value text-right">R$&nbsp;3.743,61</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;3.743,61</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.5.3</td>
+  <td class="col-cod">94216</td>
+  <td class="col-desc">TELHAMENTO COM TELHA METÁLICA TERMOACÚSTICA E = 30 MM, COM ATÉ 2 ÁGUAS, INCLUSO IÇAME…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">416,95</td>
+  <td class="col-value text-right">R$&nbsp;90.900,99</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;90.900,99</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">4.5.4</td>
+  <td class="col-cod">40784</td>
+  <td class="col-desc">CALHA QUADRADA DE CHAPA DE ACO GALVANIZADA NUM 24, CORTE 100 CM</td>
+  <td class="col-un text-center">M</td>
+  <td class="col-qtd text-right">295,00</td>
+  <td class="col-value text-right">R$&nbsp;30.108,83</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;30.108,83</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-chapter">
+  <td colspan="12"><span class="ch-num">5</span> SERVIÇOS COMPLEMENTARES</td>
+</tr>
+<tr class="row-section">
+  <td class="col-item">5.1</td>
+  <td colspan="4">SERVIÇOS COMPLEMENTARES EXTERNOS</td>
+  <td class="text-right bold">R$&nbsp;24.663,57</td>
+  <td class="text-right c-done">–</td>
+  <td class="text-right c-done">0,00%</td>
+  <td class="text-right c-jun">–</td>
+  <td class="text-right c-jun">0,00%</td>
+  <td class="text-right c-jul">R$&nbsp;24.663,57</td>
+  <td class="text-right c-jul">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">5.1.1</td>
+  <td class="col-cod">ED-50266</td>
+  <td class="col-desc">LIMPEZA FINAL PARA ENTREGA DA OBRA</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">863,88</td>
+  <td class="col-value text-right">R$&nbsp;7.694,85</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;7.694,85</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+<tr class="row-item">
+  <td class="col-item">5.1.2</td>
+  <td class="col-cod">101820</td>
+  <td class="col-desc">RECOMPOSIÇÃO DE PAVIMENTO EM PISO INTERTRAVADO SEXTAVADO, COM REAPROVEITAMENTO DOS BL…</td>
+  <td class="col-un text-center">M2</td>
+  <td class="col-qtd text-right">300,00</td>
+  <td class="col-value text-right">R$&nbsp;16.968,72</td>
+  <td class="text-right c-done small">–</td>
+  <td class="text-right c-done-pct small"></td>
+  <td class="text-right c-jun small">–</td>
+  <td class="text-right c-jun-pct small"></td>
+  <td class="text-right c-jul small">R$&nbsp;16.968,72</td>
+  <td class="text-right c-jul-pct small">100,00%</td>
+</tr>
+            <tr class="row-total">
+              <td colspan="5" style="text-align:right;color:#94A3B8;">TOTAL CONTRATO REAJUSTADO</td>
+              <td class="text-right mono" style="color:#FDBA74;font-size:13px;">R$&nbsp;1.254.240,00</td>
+              <td class="text-right c-done">R$&nbsp;110.097,62</td>
+              <td class="text-right c-done">8,78%</td>
+              <td class="text-right c-jun">R$&nbsp;499.872,82</td>
+              <td class="text-right c-jun">39,85%</td>
+              <td class="text-right c-jul">R$&nbsp;644.271,96</td>
+              <td class="text-right c-jul">51,35%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Miriad Engenharia · Planejamento IFSC Criciúma 2026 · Gerado em 26/05/2026 · Reajuste +6,3642384% aplicado · Cobertura B prioritária em Junho/2026
+  </div>
+</div>
+
+<script>
+// Active nav on scroll
+const secs = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav a[href^="#"]');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { threshold: 0.3 });
+secs.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
